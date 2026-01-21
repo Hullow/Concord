@@ -1,0 +1,39 @@
+# Meeting Notes - Transcendence
+
+## Monday 13 Jan 2026
+- we discuss topics, organisation, decide on 4 members for the team
+- resolve to discuss subjects on Friday 18
+
+## Saturday 17 Jan 2026
+(call pushed to Saturday)
+
+### Topics discussed
+- choice of subject
+- role distribution
+	
+### Choice of subject
+- Discord clone
+- Minimal features agreed upon (see Ilia's Obsidian notes)
+- 
+
+	 => lferro Project owner, fallan Project manager, ichpakov Tech lead
+
+- next meeting:
+	- Wednesday 21 Jan - 14:00 - Discord
+
+## Wednesday 21 Jan
+### Plan
+- Length: 1.5 hours, (max: 2 hours)
+- Topics to discuss:
+	- Name for our project
+	- Deadline for the project: I want Monday 2nd March. We do what we can to hand it in at that date. If we don't manage to, then we take the time we need to finish it.
+	- Tech stack discussion (led by Ilia)
+	- Coordination and workflow discussion (led by Francis)
+		- Meeting-notes.md + to-do list: you can view it and modify it (pull request)
+		- go over Contributing.md together
+		- how to contribute: Contributing.md
+		- coordination and work tools: Gitlab, Linear, etc.
+	- Tech stack (Ichpakov)
+	- Design discussion: [the "Twelve factors" app design](https://12factor.net/)
+	- Workflow to validate code (refer to team roles): Luca ? Ilia review code ? All of us ?
+	- Assign a "To do" for next time, for each of us
