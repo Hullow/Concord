@@ -39,15 +39,15 @@
 	- Assign a "To do" for next time, for each of us
 
 ### Discussion
-	- Name for the project: Concord
-	- Deadline: Friday 27th February. Evaluation date: Monday 2nd March.
-	- Tech:
-		- Ilia presented the proposed structure, we discussed it, the modules, started attributing them
-		- to clarify: how modules communicate (REST API ? JSON ? Microservice architecture ?)
-		- Luca: first step is to do a wireframe and data schema
-	- Features:
-		- Luca presented minimal features + additional features, we discussed them, and decided on a 18-point set of features
-	- Contributing: short discussion of git (conventional commits)
-	- Folder structure + tech discussion
-	- To do for next time: we assigned issues on Gitlab
-	
+(2h40 min)
+- Name for the project: **Concord**
+- Deadline: Friday 27th February. Evaluation date: Monday 2nd March.
+- Tech:
+	- Ilia presented the proposed structure, we discussed it, the modules, started attributing them
+	- to clarify: how modules communicate (REST API ? JSON ? Microservice architecture ?)
+	- Luca: first step is to do a wireframe and data schema
+- Features:
+	- Luca presented minimal features + additional features, we discussed them, and decided on a 18-point set of features
+- Contributing: short discussion of git (conventional commits)
+- Folder structure + tech discussion
+- To do for next time: we assigned issues on Gitlab
