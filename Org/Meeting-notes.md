@@ -33,7 +33,7 @@
 		- go over Contributing.md together
 		- how to contribute: Contributing.md
 		- coordination and work tools: Gitlab, Linear, etc.
-	- Tech stack (Ichpakov)
+	- Tech stack (Ilia)
 	- Design discussion: [the "Twelve factors" app design](https://12factor.net/)
 	- Workflow to validate code (refer to team roles): Luca ? Ilia review code ? All of us ?
 	- Assign a "To do" for next time, for each of us
@@ -44,5 +44,10 @@
 	- Tech:
 		- Ilia presented the proposed structure, we discussed it, the modules, started attributing them
 		- to clarify: how modules communicate (REST API ? JSON ? Microservice architecture ?)
-		- lferro: first step is to do a wireframe and data schema
-	- 
+		- Luca: first step is to do a wireframe and data schema
+	- Features:
+		- Luca presented minimal features + additional features, we discussed them, and decided on a 18-point set of features
+	- Contributing: short discussion of git (conventional commits)
+	- Folder structure + tech discussion
+	- To do for next time: we assigned issues on Gitlab
+	
