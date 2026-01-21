@@ -16,11 +16,48 @@ These are standards, part behavioral, part technical, that we agreed to in the b
 - when pull (merge) request, explain very clearly what we are adding/fixing/changing to main
 
 ### Conventional commit
-- `feat:` or `fix: `
-- `BREAKING CHANGES: ` at the bottom
-- ...
+- See [cheatsheet](https://kapeli.com/cheat_sheets/Conventional_Commits.docset/Contents/Resources/Documents/index)
+- Commit Message Structure:
+```
+<type>[optional scope]: <description>
 
-### Branching and merging
+[optional body]
+
+[optional footer]
+```
+- types:
+	- `feat:` new feature
+	- `fix: ` bug fix
+	- `refactor: ` code change that neither fixes a bug nor adds a feature
+	- `styles: ` formatting, whitespace (no change to meaning of the code)
+	- `docs: ` documentation only changes
+	- `perf: ` performance improvements
+	- `test: ` tests
+	- `build: ` change build system or external dependencies
+	- `ci: ` continuous integration
+	- `chore: ` other changes that don't modify src or test files
+	- `revert: ` reverts a previous commit
+
+
+- **if breaking changes, add a `!`** after the type of commit and before the `:`
+
+- examples:
+	```
+	feat(lang): add Polish language
+	```
+
+	```
+	feat(api)!: send an email to the customer when a product is shipped
+	```
+
+	```
+	revert: revert the VOIP fixes that broke the backend
+
+	Refs: 676104e, a215868
+	```
+
+### Branching
+- Make new branch to work
 - CI/CD
 
 ## CI/CD

@@ -37,3 +37,12 @@
 	- Design discussion: [the "Twelve factors" app design](https://12factor.net/)
 	- Workflow to validate code (refer to team roles): Luca ? Ilia review code ? All of us ?
 	- Assign a "To do" for next time, for each of us
+
+### Discussion
+	- Name for the project: Concord
+	- Deadline: Friday 27th February. Evaluation date: Monday 2nd March.
+	- Tech:
+		- Ilia presented the proposed structure, we discussed it, the modules, started attributing them
+		- to clarify: how modules communicate (REST API ? JSON ? Microservice architecture ?)
+		- lferro: first step is to do a wireframe and data schema
+	- 
