@@ -18,9 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <NextIntlClientProvider>
-        <body
-          className={`${inter.variable} antialiased lg:max-w-6xl mt-12 mx-auto`}
-        >
+        <body className={`${inter.variable} mx-auto mt-12 w-full antialiased`}>
           {children}
         </body>
       </NextIntlClientProvider>

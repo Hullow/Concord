@@ -1,13 +1,15 @@
 import { AvatarStatus } from "@/components/avatar-status";
+import { CreateServerDialog } from "@/components/create-server-dialog";
+import { InviteFriendDialog } from "@/components/invite-friends-dialog";
 import { MessageItem } from "@/components/message-item";
+import { ServerRail } from "@/components/server-rail";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-12">
+    <div className="mx-auto flex max-w-6xl flex-col gap-12">
       <Input placeholder="This is an input placeholder" />
-
       {/* buttons */}
       <div>
         <Button size={"xs"} variant="default">
@@ -46,6 +48,23 @@ export default function Page() {
           showAuthor={false}
           createdAt={new Date()}
         />
+      </div>
+
+      {/* server rail */}
+      <div className="w-56">
+        <ServerRail
+          servers={[
+            {
+              serverName: "Server 1",
+              onlineCount: 10,
+              logoUrl: "https://github.com/shadcn.png",
+            },
+            { serverName: "Server 2", onlineCount: 20 },
+            { serverName: "Server 3", onlineCount: 30 },
+          ]}
+        />
+        <CreateServerDialog />
+        <InviteFriendDialog />
       </div>
     </div>
   );

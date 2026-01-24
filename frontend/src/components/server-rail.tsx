@@ -1,0 +1,60 @@
+import Image from "next/image";
+
+type ServerRailItem = {
+  logoUrl?: string;
+  serverName: string;
+  onlineCount: number;
+};
+
+const ServerRailItemLogo = ({
+  logoUrl,
+  serverName,
+}: {
+  logoUrl?: string;
+  serverName: string;
+}) => {
+  return (
+    <div>
+      {logoUrl ? (
+        <div className="size-5">
+          <Image src={logoUrl ?? ""} alt={serverName} width={20} height={20} />
+        </div>
+      ) : (
+        <div className="flex size-5 items-center justify-center bg-gray-200">
+          <span className="text-xs">{serverName.charAt(0)}</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const ServerRailItem = ({
+  logoUrl,
+  serverName,
+  onlineCount,
+}: ServerRailItem) => {
+  return (
+    <div className="flex w-full flex-row items-center gap-1">
+      <ServerRailItemLogo logoUrl={logoUrl} serverName={serverName} />
+      <div className="flex w-full flex-row justify-between text-sm">
+        <span>{serverName}</span>
+        <span>{onlineCount}</span>
+      </div>
+    </div>
+  );
+};
+
+export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
+  return (
+    <div className="flex flex-col gap-1">
+      {servers.map((server) => (
+        <ServerRailItem
+          key={server.serverName}
+          serverName={server.serverName}
+          onlineCount={server.onlineCount}
+          logoUrl={server.logoUrl}
+        />
+      ))}
+    </div>
+  );
+};
