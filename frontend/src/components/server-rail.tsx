@@ -34,7 +34,7 @@ const ServerRailItem = ({
   onlineCount,
 }: ServerRailItem) => {
   return (
-    <div className="flex w-full flex-row items-center gap-1">
+    <div className="hover:bg-muted flex w-full  items-center gap-1 p-1 text-sm">
       <ServerRailItemLogo logoUrl={logoUrl} serverName={serverName} />
       <div className="flex w-full flex-row justify-between text-sm">
         <span>{serverName}</span>
@@ -46,15 +46,28 @@ const ServerRailItem = ({
 
 export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
   return (
-    <div className="flex flex-col gap-1">
-      {servers.map((server) => (
-        <ServerRailItem
-          key={server.serverName}
-          serverName={server.serverName}
-          onlineCount={server.onlineCount}
-          logoUrl={server.logoUrl}
-        />
-      ))}
+    <div>
+      <SidebarItem>Join server</SidebarItem>
+      <SidebarItem>Create server</SidebarItem>
+
+      <div className="flex flex-col gap-1">
+        {servers.map((server) => (
+          <ServerRailItem
+            key={server.serverName}
+            serverName={server.serverName}
+            onlineCount={server.onlineCount}
+            logoUrl={server.logoUrl}
+          />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const SidebarItem = ({ children }: { children: React.ReactNode }) => {
+  return (
+    <div className="hover:bg-muted flex flex-col gap-1 p-1 text-sm">
+      {children}
     </div>
   );
 };
