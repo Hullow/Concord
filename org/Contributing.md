@@ -8,10 +8,10 @@ These are standards, part behavioral, part technical, that's we agreed to in the
 
 ## General workflow: from idea to merge on main
 - Idea: feature, problem, anything => create issue on Gitlab (add a label and assign yourself)
-- Work: create new branch for the issue, and make commits in that specific branch
+- Work: create new **merge request** for the issue, and then git pull that branch to work in it
 - Discussion: on Gitlab issues (not the wiki)
-- Merge request: when ready to merge into main, make merge request
-- Review: one person must review ?
+- When the workflow is finished: go to the merge request and mark it as ready
+- Review: assign a reviewer (the best person according to us)
 
 ## Git
 - commits follow the basic [conventional commit style](https://www.conventionalcommits.org/en/v1.0.0/) (see below)
@@ -89,7 +89,7 @@ Based on [Database Naming Standards - Ovid](https://dev.to/ovid/database-naming-
 - Don't make comments that are too long
 
 ## Wiki
-- Documentation on how our project is built should go in docs
+- Documentation on how our project is built should go in `docs/`
 - Anything else we find useful (notes we take on general concepts, links, etc.) should go in wiki
 - if some resources are used often, and/or useful for others, share them there
 - simple structure: frontend, backend, infra

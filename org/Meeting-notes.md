@@ -62,3 +62,30 @@
 	- Frontend: MVP wireframes + design system components (presented by Luca)
 	- Contributing.md
 	- To do: go over remaining issues and assign a to do for next time
+
+### Meeting notes
+#### Detailed plan
+- We decided on a times for meeting parts:
+```
+Ilia: 15min presentation + questions (+ we read afterwards, focus on our own part) => 25min
+Chika: 5min + questions => 10min
+Francis: 5min presentation + discussion => 15 min
+Luca: 10-15min
+Contributing: 10min
+Docker: 5min
+To do: 10min
+
+Total: ~1h30
+```
+
+=> total length in practice: 2h08m
+
+#### Topics discussed
+- Architecture (Ilia): showed us the Backend lifecycle file, discussed frontend, authentication, http and websockets
+- Authentication (Chika): presented research on Keyclock (Authentication as a service, with included console, etc.). Luca asks why not use something native to Typescript.
+- Frontend: Luca showed the Discord-inspired wireframe + design system + we rediscussed some features (public/private server => public server with banlist)
+- Data model: Francis showed his research on designing the database, explained the relational DB choice (Postgres). We re-discussed features: owner of server (no), voice channels (multiple)
+- Contributing.md: we went over the issue => create merge request => review workflow on Gitlab
+- To do: we self-assign
+- Next call:
+**Monday 2 February 2026 - 2pm (1.5 hours, max 2 hours)**
