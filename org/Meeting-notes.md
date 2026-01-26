@@ -51,3 +51,14 @@
 - Contributing: short discussion of git (conventional commits)
 - Folder structure + tech discussion
 - To do for next time: we assigned issues on Gitlab
+
+## Monday 26 Jan
+### Plan
+- Length: ? hours, (max: 2 hours ?)
+- Topics to discuss:
+	- Revised tech stack discussion + backend design and model contract: research (led by Ilia)
+	- Authentication and identity: research (presented by Chika)
+	- Data model: MVP presentation + discussion (presented by Francis)
+	- Frontend: MVP wireframes + design system components (presented by Luca)
+	- Contributing.md
+	- To do: go over remaining issues and assign a to do for next time
