@@ -1,17 +1,21 @@
 # How to contribute to ft_transcendence
 
-These are standards, part behavioral, part technical, that we agreed to in the beginning. We can discuss them, etc. But let's do our best to adhere to them. If help needed or we want to change them, please discuss
+These are standards, part behavioral, part technical, that's we agreed to in the beginning. We can discuss them, etc. But let's do our best to adhere to them. If help needed or we want to change them, please discuss
 
 ### Asynchronous work
-- we work asynchronous => info should be available and well-organized so we can do work without asking 
-- ask questions if needed
+- we work **asynchronous** => info should be available and well-organized on Gitlab so we can do work at different times, autonomously
+- ask questions in Discord if needed
 
 ## General workflow: from idea to merge on main
-- Create issues, make commits, discuss on issue, merge, CI/CD, ...
+- Idea: feature, problem, anything => create issue on Gitlab (add a label and assign yourself)
+- Work: create new branch for the issue, and make commits in that specific branch
+- Discussion: on Gitlab issues (not the wiki)
+- Merge request: when ready to merge into main, make merge request
+- Review: one person must review ?
 
 ## Git
 - commits follow the basic [conventional commit style](https://www.conventionalcommits.org/en/v1.0.0/) (see below)
-- make branches
+- work in branches for each feature/fix then delete the branch when merged into main
 - every merge request is linked to an issue
 - when pull (merge) request, explain very clearly what we are adding/fixing/changing to main
 
@@ -38,7 +42,6 @@ These are standards, part behavioral, part technical, that we agreed to in the b
 	- `chore: ` other changes that don't modify src or test files
 	- `revert: ` reverts a previous commit
 
-
 - **if breaking changes, add a `!`** after the type of commit and before the `:`
 
 - examples:
@@ -56,10 +59,6 @@ These are standards, part behavioral, part technical, that we agreed to in the b
 	Refs: 676104e, a215868
 	```
 
-### Branching
-- Make new branch to work
-- CI/CD
-
 ## CI/CD
 Deux moments (lferro):
 - au moment du merge dans main (run tests)
@@ -69,18 +68,28 @@ Deux moments (lferro):
 - Linter ? Refuse merge if not passing
 
 ## Coding style
+### Conventions
+#### Database
+Based on [Database Naming Standards - Ovid](https://dev.to/ovid/database-naming-standards-2061)
+- Table names must be in `snake_case` (especially because SQL is case-insensitive)
+- Table names should be plural names (`users` rather than `user`) to reduce risk of conflicts with reserved words (like `user` in SQL)
+- don't name the primary key column `id`; use full id names such as `user_id`, `email_id`
+
+### Tools
 - Clang-format for C++
 - Prettier for Javascript
 => could be done in the CI/CD
-- Black for Python formatting, and Ruff as linter 
+- Black for Python formatting, and Ruff as linter
 
 ## AI use
 - we may use AI but we must be able to go over the code and explain it. Know which part is where at the very least
 
 ## Documenting your code
-?
+- Document what is unclear (in comments, in the docs/)
+- Don't make comments that are too long
 
 ## Wiki
-? (collective or just individual notes ?)
+- Documentation on how our project is built should go in docs
+- Anything else we find useful (notes we take on general concepts, links, etc.) should go in wiki
 - if some resources are used often, and/or useful for others, share them there
 - simple structure: frontend, backend, infra
