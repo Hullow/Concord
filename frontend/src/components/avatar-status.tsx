@@ -4,6 +4,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { getusernameInitials } from "@/lib/utils";
 
 export type AvatarStatusProps = {
   username: string;
@@ -28,10 +29,10 @@ export const AvatarStatus = ({
   };
 
   return (
-    <div className="flex flex-row gap-2 items-center">
+    <div className="flex flex-row items-center gap-2">
       <Avatar>
         <AvatarImage src={avatar} alt="user avatar" />
-        <AvatarFallback>CN</AvatarFallback>
+        <AvatarFallback>{getusernameInitials(username)}</AvatarFallback>
         <AvatarBadge className={getStatusBadgeClass()} />
       </Avatar>
       <div className="flex flex-col gap-[-10px] leading-none">

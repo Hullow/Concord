@@ -13,36 +13,37 @@ import {
 import { ImageDropzone } from "@/components/ui/dropzone";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useTranslations } from "next-intl";
 
 export const CreateServerDialog = () => {
+  const t = useTranslations("server");
+
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Create server</Button>
+        <Button variant="outline">{t("createServer")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Create new server</DialogTitle>
+          <DialogTitle>{t("createServer")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            {/* <Label htmlFor="serverName">Server name</Label> */}
-
-            <Input label="Server name" />
+            <Input label={t("serverName")} />
           </div>
 
           <div className="flex flex-col gap-1">
-            <Label>Server icon</Label>
+            <Label>{t("serverIcon")}</Label>
             <ImageDropzone />
           </div>
         </div>
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">{t("cancel")} </Button>
           </DialogClose>
-          <Button type="submit">Create server</Button>
+          <Button type="submit">{t("createServer")}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

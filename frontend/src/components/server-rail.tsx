@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import Image from "next/image";
 
 type ServerRailItem = {
@@ -34,7 +35,7 @@ const ServerRailItem = ({
   onlineCount,
 }: ServerRailItem) => {
   return (
-    <div className="hover:bg-muted flex w-full  items-center gap-1 p-1 text-sm">
+    <div className="hover:bg-muted flex w-full items-center gap-1 p-1 text-sm">
       <ServerRailItemLogo logoUrl={logoUrl} serverName={serverName} />
       <div className="flex w-full flex-row justify-between text-sm">
         <span>{serverName}</span>
@@ -45,10 +46,12 @@ const ServerRailItem = ({
 };
 
 export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
+  const t = useTranslations("server");
+
   return (
     <div>
-      <SidebarItem>Join server</SidebarItem>
-      <SidebarItem>Create server</SidebarItem>
+      <SidebarItem>{t("joinServer")}</SidebarItem>
+      <SidebarItem>{t("createServer")}</SidebarItem>
 
       <div className="flex flex-col gap-1">
         {servers.map((server) => (

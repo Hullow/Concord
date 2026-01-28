@@ -40,7 +40,7 @@ export const MessageItem = ({
 
         <div className="flex flex-row gap-2">
           {!showAuthor && (
-            <div className="text-xs  mt-0.5 w-8">
+            <div className="mt-0.5 w-8 text-xs">
               {createdAt.toLocaleTimeString("en-GB", {
                 hour: "2-digit",
                 minute: "2-digit",

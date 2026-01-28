@@ -11,7 +11,9 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { useDebounce } from "@/hooks/use-debounce";
+import { getusernameInitials } from "@/lib/utils";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { useTranslations } from "next-intl";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 
 type Friend = {
@@ -950,6 +952,8 @@ const mockFriends: Friend[] = [
 ];
 
 export const InviteFriendDialog = () => {
+  const t = useTranslations("friend");
+
   const parentRef = useRef(null);
 
   const [open, setOpen] = useState(false);
@@ -987,16 +991,16 @@ export const InviteFriendDialog = () => {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline">Invite friends</Button>
+        <Button variant="outline">{t("inviteFriends")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Invite friends</DialogTitle>
+          <DialogTitle>{t("inviteFriends")}</DialogTitle>
         </DialogHeader>
 
         <div className="flex flex-col gap-4">
           <Input
-            placeholder="Search friends"
+            placeholder={t("searchFriends")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -1033,7 +1037,7 @@ export const InviteFriendDialog = () => {
                           alt={friend.displayName}
                         />
                         <AvatarFallback>
-                          {friend.displayName.charAt(0)}
+                          {getusernameInitials(friend.username)}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex w-full flex-col gap-[-10px] leading-none">
@@ -1041,7 +1045,7 @@ export const InviteFriendDialog = () => {
                         <span className="text-xs">{friend.username}</span>
                       </div>
                       <Button variant="ghost" size={"sm"}>
-                        Invite
+                        {t("invite")}
                       </Button>
                     </div>
                   </div>
