@@ -53,7 +53,7 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
           <button
             type="button"
             onClick={handleRemove}
-            className="bg-muted/60 backdrop-blur-3xl text-foreground absolute top-1 right-1 flex size-4 items-center justify-center opacity-0 group-hover:opacity-100"
+            className="bg-muted/60 text-foreground absolute top-1 right-1 flex size-4 items-center justify-center opacity-0 backdrop-blur-3xl group-hover:opacity-100"
           >
             <IconX className="size-3" />
           </button>
