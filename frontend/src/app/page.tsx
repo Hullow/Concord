@@ -18,6 +18,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Body, Title } from "@/components/ui/typography";
+import { UserControlPanel } from "@/components/user-control-panel";
 import { useTranslations } from "next-intl";
 
 export default function Page() {
@@ -86,6 +87,12 @@ export default function Page() {
       <ServersList />
 
       <ServerSidebar server={mockServer} />
+
+      <UserControlPanel
+        isMicrophoneMuted={false}
+        isHeadphonesMuted={false}
+        isInVoiceChannel={true}
+      />
     </div>
   );
 }
