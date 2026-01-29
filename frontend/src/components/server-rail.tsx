@@ -1,3 +1,11 @@
+import { CreateServerDialog } from "@/components/create-server-dialog";
+import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 
@@ -29,48 +37,54 @@ const ServerRailItemLogo = ({
   );
 };
 
-const ServerRailItem = ({
-  logoUrl,
-  serverName,
-  onlineCount,
-}: ServerRailItem) => {
-  return (
-    <div className="hover:bg-muted flex w-full items-center gap-1 p-1 text-sm">
-      <ServerRailItemLogo logoUrl={logoUrl} serverName={serverName} />
-      <div className="flex w-full flex-row justify-between text-sm">
-        <span>{serverName}</span>
-        <span>{onlineCount}</span>
-      </div>
-    </div>
-  );
-};
-
 export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
   const t = useTranslations("server");
 
   return (
     <div>
-      <SidebarItem>{t("joinServer")}</SidebarItem>
-      <SidebarItem>{t("createServer")}</SidebarItem>
+      <RailItem tooltipContent={t("joinServer")}>
+        <IconArrowRight />
+      </RailItem>
+
+      <CreateServerDialog>
+        <RailItem tooltipContent={t("createServer")}>
+          <IconPlus />
+        </RailItem>
+      </CreateServerDialog>
 
       <div className="flex flex-col gap-1">
-        {servers.map((server) => (
-          <ServerRailItem
-            key={server.serverName}
-            serverName={server.serverName}
-            onlineCount={server.onlineCount}
-            logoUrl={server.logoUrl}
-          />
+        {servers.map((server, index) => (
+          <RailItem key={index} tooltipContent={server.serverName}>
+            <Avatar>
+              <AvatarImage
+                className="rounded-none"
+                src={server.logoUrl}
+                alt={server.serverName}
+              />
+            </Avatar>
+          </RailItem>
         ))}
       </div>
     </div>
   );
 };
 
-const SidebarItem = ({ children }: { children: React.ReactNode }) => {
+const RailItem = ({
+  children,
+  tooltipContent,
+}: {
+  children: React.ReactNode;
+  tooltipContent: string;
+}) => {
   return (
-    <div className="hover:bg-muted flex flex-col gap-1 p-1 text-sm">
-      {children}
-    </div>
+    <Tooltip>
+      <TooltipTrigger
+        className="hover:bg-muted flex h-8 w-8 items-center justify-center"
+        asChild
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent side="right">{tooltipContent}</TooltipContent>
+    </Tooltip>
   );
 };

@@ -13,16 +13,19 @@ import {
 import { ImageDropzone } from "@/components/ui/dropzone";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
-export const CreateServerDialog = () => {
+export const CreateServerDialog = ({
+  children,
+}: {
+  children?: React.ReactNode;
+}) => {
   const t = useTranslations("server");
 
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        <Button variant="outline">{t("createServer")}</Button>
-      </DialogTrigger>
+      <DialogTrigger>{children ?? <IconPlus />}</DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("createServer")}</DialogTitle>

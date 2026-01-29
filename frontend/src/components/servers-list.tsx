@@ -1,3 +1,4 @@
+import { Button } from "@/components/ui/button";
 import { BodyXs, LabelMd, LabelSm } from "@/components/ui/typography";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
@@ -55,13 +56,16 @@ export const ServersList = () => {
     <div className="grid grid-cols-4 gap-4">
       {mockServers.map((server, index) => (
         <div key={index} className="bg-muted space-y-1 p-2">
-          <Image
-            src={server.serverLogoUrl || ""}
-            alt={server.serverName}
-            width={32}
-            height={32}
-            className="h-8 w-8"
-          />
+          <div className="items-top flex justify-between">
+            <Image
+              src={server.serverLogoUrl || ""}
+              alt={server.serverName}
+              width={32}
+              height={32}
+              className="h-8 w-8"
+            />
+            <Button size={"xs"}>{t("joinServer")}</Button>
+          </div>
           <div className="space-y-1">
             <div>
               <LabelMd className="font-medium">{server.serverName}</LabelMd>

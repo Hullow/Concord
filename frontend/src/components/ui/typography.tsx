@@ -22,6 +22,12 @@ function Typography<T extends ElementType = "span">({
 }
 
 // Label Components (for form labels, captions, small UI text)
+export function LabelXs({ className, ...props }: TypographyProps<"span">) {
+  return (
+    <Typography as="span" className={cn("text-10", className)} {...props} />
+  );
+}
+
 export function LabelSm({ className, ...props }: TypographyProps<"span">) {
   return (
     <Typography as="span" className={cn("text-12", className)} {...props} />
@@ -106,6 +112,7 @@ export function TitleLg({
 
 // Compound exports for cleaner imports
 export const Label = {
+  Xs: LabelXs,
   Sm: LabelSm,
   Md: LabelMd,
   Lg: LabelLg,
