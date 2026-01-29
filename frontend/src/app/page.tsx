@@ -1,11 +1,12 @@
 "use client";
 
+import { mockMessages, mockServer, mockServers } from "@/app/mockdata";
 import { AvatarStatus } from "@/components/avatar-status";
-import { CreateServerDialog } from "@/components/create-server-dialog";
 import { InviteFriendDialog } from "@/components/invite-friends-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { MessageItem } from "@/components/message-item";
 import { ServerRail } from "@/components/server-rail";
+import { ServerSidebar } from "@/components/server-sidebar";
 import { ServersList } from "@/components/servers-list";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -63,67 +64,28 @@ export default function Page() {
         </Button>
       </div>
 
-      {/* Common translations demo */}
-      <div className="flex gap-2">
-        <Button size="xs" variant="outline">
-          {tCommon("save")}
-        </Button>
-        <Button size="xs" variant="outline">
-          {tCommon("cancel")}
-        </Button>
-        <Button size="xs" variant="outline">
-          {tCommon("edit")}
-        </Button>
-      </div>
-
       <AvatarStatus
         username={"facoleur"}
         status={"offline"}
         avatar={"https://github.com/shadcn.png"}
       />
 
-      {/* messages - with translated content */}
+      {/* messages */}
       <div>
-        <MessageItem
-          author={"Facoleur"}
-          authorAvatarUrl={"https://github.com/shadcn.png"}
-          content={t("message.content")}
-          showAuthor={true}
-          createdAt={new Date()}
-        />
-        <MessageItem
-          author={"Facoleur"}
-          authorAvatarUrl={"https://github.com/shadcn.png"}
-          content={t("message.content")}
-          showAuthor={false}
-          createdAt={new Date()}
-        />
+        {mockMessages.map((message, index) => (
+          <MessageItem key={index} {...message} />
+        ))}
       </div>
 
-      {/* server rail - with translated server names */}
+      {/* server rail */}
       <div className="w-56">
-        <ServerRail
-          servers={[
-            {
-              serverName: t("server.server", { number: 1 }),
-              onlineCount: 10,
-              logoUrl: "https://github.com/shadcn.png",
-            },
-            {
-              serverName: t("server.server", { number: 2 }),
-              onlineCount: 20,
-            },
-            {
-              serverName: t("server.server", { number: 3 }),
-              onlineCount: 30,
-            },
-          ]}
-        />
+        <ServerRail servers={mockServers} />
       </div>
-      <CreateServerDialog />
       <InviteFriendDialog />
 
       <ServersList />
+
+      <ServerSidebar server={mockServer} />
     </div>
   );
 }
