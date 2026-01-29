@@ -1,3 +1,5 @@
+// AI generated
+
 import { readdir, writeFile } from "fs/promises";
 import path from "path";
 import { fileURLToPath } from "url";
