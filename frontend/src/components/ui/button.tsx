@@ -1,3 +1,8 @@
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import * as React from "react";
@@ -41,19 +46,24 @@ const buttonVariants = cva(
   },
 );
 
+type ButtonProps = React.ComponentProps<"button"> &
+  VariantProps<typeof buttonVariants> & {
+    asChild?: boolean;
+    tooltip?: string;
+  };
+
 function Button({
   className,
   variant = "default",
   size = "default",
   asChild = false,
+  tooltip,
   ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
+}: ButtonProps) {
   const Comp = asChild ? Slot.Root : "button";
+  const isIconButton = size?.toString().startsWith("icon");
 
-  return (
+  const button = (
     <Comp
       data-slot="button"
       data-variant={variant}
@@ -62,6 +72,17 @@ function Button({
       {...props}
     />
   );
+
+  if (isIconButton && tooltip) {
+    return (
+      <Tooltip>
+        <TooltipTrigger asChild>{button}</TooltipTrigger>
+        <TooltipContent>{tooltip}</TooltipContent>
+      </Tooltip>
+    );
+  }
+
+  return button;
 }
 
-export { Button, buttonVariants };
+export { Button, buttonVariants, type ButtonProps };
