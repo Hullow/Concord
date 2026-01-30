@@ -1,85 +1,209 @@
-export const mockMessages = [
+import { Message } from "@/types/chat";
+import { Server, ServerMember } from "@/types/server";
+
+export const mockMessages: Message[] = [
   {
+    id: "m-1",
     author: "Facoleur",
     authorAvatarUrl: "https://github.com/shadcn.png",
-    content: "Hello, this is a mock message!",
-    showAuthor: true,
-    createdAt: new Date(),
+    content: "Morning team! Here's the plan for today.",
+    createdAt: new Date("2026-01-29T08:42:00Z"),
   },
   {
+    id: "m-1",
     author: "Facoleur",
     authorAvatarUrl: "https://github.com/shadcn.png",
-    content: "This is another message from the same author.",
-    showAuthor: false,
-    createdAt: new Date(),
+    content: "Morning team! Here's the plan for today.",
+    createdAt: new Date("2026-01-29T08:42:00Z"),
+  },
+  {
+    id: "m-1",
+    author: "Facoleur",
+    authorAvatarUrl: "https://github.com/shadcn.png",
+    content: "Morning team! Here's the plan for today.",
+    createdAt: new Date("2026-01-29T08:42:00Z"),
+  },
+  {
+    id: "m-1",
+    author: "Facoleur",
+    authorAvatarUrl: "https://github.com/shadcn.png",
+    content: "Morning team! Here's the plan for today.",
+    createdAt: new Date("2026-01-29T08:42:00Z"),
+  },
+  {
+    id: "m-2",
+    author: "Facoleur",
+    authorAvatarUrl: "https://github.com/shadcn.png",
+    content: "I'll drop the docs link after standup.",
+    createdAt: new Date("2026-01-29T08:42:30Z"),
+  },
+  {
+    id: "m-3",
+    author: "Ari",
+    authorAvatarUrl: "https://github.com/vercel.png",
+    content: "Thanks! I can review the chat layout.",
+    createdAt: new Date("2026-01-29T08:43:10Z"),
+  },
+  {
+    id: "m-4",
+    author: "Milo",
+    authorAvatarUrl: "https://github.com/tailwindlabs.png",
+    content: "Anyone up for a quick design sync at 10:00?",
+    createdAt: new Date("2026-01-29T08:44:02Z"),
+  },
+  {
+    id: "m-5",
+    author: "Milo",
+    authorAvatarUrl: "https://github.com/tailwindlabs.png",
+    content: "I can prep the agenda if needed.",
+    createdAt: new Date("2026-01-29T08:44:21Z"),
+  },
+  {
+    id: "m-5",
+    author: "Jun",
+    authorAvatarUrl: "https://github.com/gaearon.png",
+    content: "I'm in. Let's cover sidebar states and avatars.",
+    createdAt: new Date("2026-01-29T08:45:05Z"),
+  },
+  {
+    id: "m-6",
+    author: "Facoleur",
+    authorAvatarUrl: "https://github.com/shadcn.png",
+    content: "Perfect. I'll open a checklist thread.",
+    createdAt: new Date("2026-01-29T08:46:18Z"),
+  },
+  {
+    id: "m-7",
+    author: "Ari",
+    authorAvatarUrl: "https://github.com/vercel.png",
+    content: "Added UI mock notes to the drive.",
+    createdAt: new Date("2026-01-29T08:47:02Z"),
   },
 ];
 
 export const mockServers = [
   {
-    serverName: "Server 1",
-    onlineCount: 10,
-    logoUrl: "https://github.com/shadcn.png",
+    serverName: "Concord Labs",
+    onlineCount: 28,
+    logoUrl: "https://github.com/vercel.png",
   },
   {
-    serverName: "Server 2",
-    onlineCount: 20,
+    serverName: "Design Ops",
+    onlineCount: 13,
+    logoUrl: "https://github.com/tailwindlabs.png",
   },
   {
-    serverName: "Server 3",
-    onlineCount: 30,
+    serverName: "Frontend Guild",
+    onlineCount: 7,
+  },
+  {
+    serverName: "Night Owls",
+    onlineCount: 3,
   },
 ];
 
-export const mockServer = {
-  serverId: "1",
-  serverName: "Server 1",
+export const mockServerMembers: ServerMember[] = [
+  {
+    username: "Facoleur",
+    avatarUrl: "https://github.com/shadcn.png",
+    status: "online",
+    role: "owner",
+  },
+  {
+    username: "Ari",
+    avatarUrl: "https://github.com/vercel.png",
+    status: "online",
+    role: "admin",
+  },
+  {
+    username: "Milo",
+    avatarUrl: "https://github.com/tailwindlabs.png",
+    status: "offline",
+    role: "member",
+  },
+  {
+    username: "Jun",
+    avatarUrl: "https://github.com/gaearon.png",
+    status: "online",
+    role: "member",
+  },
+];
+
+export const mockServer: Server = {
+  serverId: "alpha-1",
+  serverName: "Concord Labs",
   voiceChannels: [
     {
-      id: "1",
-      name: "Voice Channel 1",
+      id: "voice-1",
+      name: "Sprint Room",
       users: [
         {
-          id: "1",
-          name: "User 1",
-          avatar: "https://github.com/shadcn.png",
+          username: "Facoleur",
+          avatarUrl: "https://github.com/shadcn.png",
+          status: "online",
+          role: "owner",
         },
         {
-          id: "2",
-          name: "User 2",
-          avatar: "https://github.com/shadcn.png",
+          username: "Ari",
+          avatarUrl: "https://github.com/vercel.png",
+          status: "online",
+          role: "admin",
         },
       ],
     },
     {
-      id: "2",
-      name: "Voice Channel 2",
+      id: "voice-2",
+      name: "Design Corner",
+      users: [
+        {
+          username: "Milo",
+          avatarUrl: "https://github.com/tailwindlabs.png",
+          status: "offline",
+          role: "member",
+        },
+      ],
+    },
+    {
+      id: "voice-3",
+      name: "Lounge",
+      users: [],
     },
   ],
   textChannels: [
     {
-      id: "1",
-      name: "Text Channel 1",
+      id: "text-1",
+      name: "announcements",
       users: [],
     },
     {
-      id: "2",
-      name: "Text Channel 2",
+      id: "text-2",
+      name: "general",
+      users: [],
+    },
+    {
+      id: "text-3",
+      name: "design",
       users: [],
     },
   ],
   members: [
     {
-      id: "1",
-      name: "Member 1",
-      avatar: "https://github.com/shadcn.png",
+      username: "Facoleur",
+      avatarUrl: "https://github.com/shadcn.png",
       status: "online",
+      role: "owner",
     },
     {
-      id: "2",
-      name: "Member 2",
-      avatar: "https://github.com/shadcn.png",
+      username: "Ari",
+      avatarUrl: "https://github.com/vercel.png",
+      status: "online",
+      role: "admin",
+    },
+    {
+      username: "Milo",
+      avatarUrl: "https://github.com/tailwindlabs.png",
       status: "offline",
+      role: "member",
     },
   ],
 };

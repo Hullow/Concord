@@ -1,10 +1,16 @@
 "use client";
 
-import { mockMessages, mockServer, mockServers } from "@/app/mockdata";
+import {
+  mockMessages,
+  mockServer,
+  mockServerMembers,
+  mockServers,
+} from "@/app/mockdata";
 import { AvatarStatus } from "@/components/avatar-status";
+import { Chat } from "@/components/chat/chat";
 import { InviteFriendDialog } from "@/components/invite-friends-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { MessageItem } from "@/components/message-item";
+import { ServerMemberList } from "@/components/server-member-list";
 import { ServerRail } from "@/components/server-rail";
 import { ServerSidebar } from "@/components/server-sidebar";
 import { ServersList } from "@/components/servers-list";
@@ -72,11 +78,11 @@ export default function Page() {
       />
 
       {/* messages */}
-      <div>
+      {/* <div>
         {mockMessages.map((message, index) => (
           <MessageItem key={index} {...message} />
         ))}
-      </div>
+      </div> */}
 
       {/* server rail */}
       <div className="w-56">
@@ -93,6 +99,10 @@ export default function Page() {
         isHeadphonesMuted={false}
         isInVoiceChannel={true}
       />
+
+      <ServerMemberList members={mockServerMembers} />
+
+      <Chat messages={mockMessages} channelName="General" />
     </div>
   );
 }

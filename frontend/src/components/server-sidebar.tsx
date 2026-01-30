@@ -6,43 +6,17 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Label } from "@/components/ui/typography";
+import { Server } from "@/types/server";
 import {
   IconChevronRight,
   IconHash,
   IconSettings,
-  IconUsersGroup,
   IconVolume,
 } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
 type ServerSidebarProps = {
-  server: {
-    serverId: string;
-    serverName: string;
-    voiceChannels: {
-      id: string;
-      name: string;
-      users: {
-        id: string;
-        name: string;
-        avatar: string;
-      }[];
-    }[];
-    textChannels: {
-      id: string;
-      name: string;
-      users: {
-        id: string;
-        name: string;
-      }[];
-    }[];
-    members: {
-      id: string;
-      name: string;
-      avatar: string;
-      status: "online" | "offline" | "away";
-    }[];
-  };
+  server: Server;
 };
 
 export const ServerSidebar = ({ server }: ServerSidebarProps) => {
@@ -53,10 +27,7 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
       <div className="flex items-center justify-between gap-2">
         <Label.Md>{server.serverName}</Label.Md>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon-sm">
-            <IconUsersGroup size={20} />
-          </Button>
-          <Button variant="ghost" size="icon-sm">
+          <Button variant="ghost" size="icon-sm" tooltip={t("serverSettings")}>
             <IconSettings size={20} />
           </Button>
         </div>
@@ -82,12 +53,17 @@ export const ServerSidebar = ({ server }: ServerSidebarProps) => {
                 </div>
                 <div className="ml-6 flex flex-col gap-1">
                   {channel.users?.map((user) => (
-                    <div key={user.id} className="flex items-center gap-1.5">
+                    <div
+                      key={user.username}
+                      className="flex items-center gap-1.5"
+                    >
                       <Avatar size="sm">
-                        <AvatarImage src={user.avatar} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                        <AvatarImage src={user.avatarUrl} />
+                        <AvatarFallback>
+                          {user.username.charAt(0)}
+                        </AvatarFallback>
                       </Avatar>
-                      <Label.Sm>{user.name}</Label.Sm>
+                      <Label.Sm>{user.username}</Label.Sm>
                     </div>
                   ))}
                 </div>
