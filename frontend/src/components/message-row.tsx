@@ -1,6 +1,6 @@
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 
-export type MessageItemProps = {
+export type MessageRowProps = {
   author: string;
   authorAvatarUrl: string;
   createdAt: Date;
@@ -8,13 +8,13 @@ export type MessageItemProps = {
   showAuthor: boolean;
 };
 
-export const MessageItem = ({
+export const MessageRow = ({
   author,
   authorAvatarUrl,
   createdAt,
   content,
   showAuthor,
-}: MessageItemProps) => {
+}: MessageRowProps) => {
   return (
     <div className="flex flex-row gap-2">
       {showAuthor && (
