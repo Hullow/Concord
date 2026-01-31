@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: generate-i18n-types
+        name: Generate i18n types
+        entry: node frontend/scripts/generate-i18n-types.mjs
+        language: system
+        files: ^frontend/src/i18n/messages/.*\.json$
+        pass_filenames: false
