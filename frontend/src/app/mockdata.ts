@@ -1,5 +1,5 @@
 import { Message } from "@/types/chat";
-import { Friend } from "@/types/friend";
+import { Friend, FriendProfile } from "@/types/friend";
 import { Server, ServerMember } from "@/types/server";
 import { VoiceParticipant } from "@/types/voice-panel";
 
@@ -85,20 +85,24 @@ export const mockMessages: Message[] = [
 
 export const mockServers = [
   {
+    serverId: "server-1",
     serverName: "Concord Labs",
     onlineCount: 28,
     logoUrl: "https://github.com/vercel.png",
   },
   {
+    serverId: "server-2",
     serverName: "Design Ops",
     onlineCount: 13,
     logoUrl: "https://github.com/tailwindlabs.png",
   },
   {
+    serverId: "server-3",
     serverName: "Frontend Guild",
     onlineCount: 7,
   },
   {
+    serverId: "server-4",
     serverName: "Night Owls",
     onlineCount: 3,
   },
@@ -1137,6 +1141,14 @@ export const mockFriends: Friend[] = [
       "http://addtoany.com/platea/dictumst/etiam/faucibus/cursus/urna/ut.jsp",
   },
 ];
+
+export const mockFriendProfile: FriendProfile = {
+  username: "facoleur",
+  avatarUrl: "https://github.com/shadcn.png",
+  status: "online",
+  displayName: "Facoleur",
+  bio: "I am a software engineer",
+};
 
 export const mockVoiceParticipants: VoiceParticipant[] = [
   {

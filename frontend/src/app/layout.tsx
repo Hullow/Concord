@@ -20,7 +20,7 @@ export default async function RootLayout({
   return (
     <html lang={locale} className={inter.variable}>
       <ClientProviders>
-        <body className={`${inter.variable} mx-auto mt-12 w-full antialiased`}>
+        <body className={`${inter.variable} mx-auto w-full antialiased`}>
           {children}
         </body>
       </ClientProviders>

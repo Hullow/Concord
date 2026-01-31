@@ -7,34 +7,13 @@ import {
 } from "@/components/ui/tooltip";
 import { IconArrowRight, IconPlus } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
+import Link from "next/link";
 
 type ServerRailItem = {
+  serverId: string;
   logoUrl?: string;
   serverName: string;
   onlineCount: number;
-};
-
-const ServerRailItemLogo = ({
-  logoUrl,
-  serverName,
-}: {
-  logoUrl?: string;
-  serverName: string;
-}) => {
-  return (
-    <div>
-      {logoUrl ? (
-        <div className="size-5">
-          <Image src={logoUrl ?? ""} alt={serverName} width={20} height={20} />
-        </div>
-      ) : (
-        <div className="flex size-5 items-center justify-center bg-gray-200">
-          <span className="text-xs">{serverName.charAt(0)}</span>
-        </div>
-      )}
-    </div>
-  );
 };
 
 export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
@@ -53,16 +32,18 @@ export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
       </CreateServerDialog>
 
       <div className="flex flex-col gap-1">
-        {servers.map((server, index) => (
-          <RailItem key={index} tooltipContent={server.serverName}>
-            <Avatar>
-              <AvatarImage
-                className="rounded-none"
-                src={server.logoUrl}
-                alt={server.serverName}
-              />
-            </Avatar>
-          </RailItem>
+        {servers.map((server) => (
+          <Link href={`/channels/${server.serverId}`} key={server.serverId}>
+            <RailItem key={server.serverId} tooltipContent={server.serverName}>
+              <Avatar>
+                <AvatarImage
+                  className="rounded-none"
+                  src={server.logoUrl}
+                  alt={server.serverName}
+                />
+              </Avatar>
+            </RailItem>
+          </Link>
         ))}
       </div>
     </div>

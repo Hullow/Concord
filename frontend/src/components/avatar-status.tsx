@@ -4,11 +4,13 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
+import { getStatusBadgeStyle } from "@/lib/styling";
 import { getusernameInitials } from "@/lib/utils";
+import { UserStatus } from "@/types/user";
 
 export type AvatarStatusProps = {
   username: string;
-  status?: "online" | "offline";
+  status: UserStatus;
   avatar?: string;
 };
 
@@ -17,23 +19,12 @@ export const AvatarStatus = ({
   status,
   avatar,
 }: AvatarStatusProps) => {
-  const getStatusBadgeClass = () => {
-    switch (status) {
-      case "online":
-        return "bg-green-600 border-green-600";
-      case "offline":
-        return "bg-transparent border-gray-400 border-2";
-      default:
-        return "bg-transparent border-gray-300 border-2";
-    }
-  };
-
   return (
     <div className="flex flex-row items-center gap-2">
       <Avatar>
         <AvatarImage src={avatar} alt="user avatar" />
         <AvatarFallback>{getusernameInitials(username)}</AvatarFallback>
-        <AvatarBadge className={getStatusBadgeClass()} />
+        <AvatarBadge className={getStatusBadgeStyle(status)} />
       </Avatar>
       <div className="flex flex-col gap-[-10px] leading-none">
         <span className="text-xs">{username}</span>

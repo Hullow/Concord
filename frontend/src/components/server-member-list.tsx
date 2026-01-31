@@ -6,6 +6,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { UserStatus } from "@/types/user";
 import { IconDots } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
@@ -13,7 +14,7 @@ type ServerMemberListProps = {
   members: {
     username: string;
     avatarUrl: string;
-    status: "online" | "offline";
+    status: UserStatus;
     role: "owner" | "admin" | "member";
   }[];
 };

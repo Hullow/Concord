@@ -11,9 +11,9 @@ type ChatProps = {
 
 const Chat = ({ messages, channelName }: ChatProps) => {
   return (
-    <div className="flex h-96 flex-col">
+    <div className="flex w-full flex-col">
       <ChatHeader channelName={channelName} />
-      <div className="h-[50vh] overflow-y-auto">
+      <div className="h-full overflow-y-auto">
         <MessageList messages={messages} />
       </div>
       <MessageComposer channelName={channelName} />

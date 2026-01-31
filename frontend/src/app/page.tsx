@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  mockFriendProfile,
   mockMessages,
   mockServer,
   mockServerMembers,
@@ -9,8 +10,9 @@ import {
 } from "@/app/mockdata";
 import { AvatarStatus } from "@/components/avatar-status";
 import { Chat } from "@/components/chat/chat";
-import { CreateTextChannelDialog } from "@/components/create-channel";
+import { CreateChannelDialog } from "@/components/create-channel";
 import { DeleteServerDialog } from "@/components/delete-server-dialog";
+import { FriendProfileDialog } from "@/components/friend-profile-dialog";
 import { InviteFriendDialog } from "@/components/invite-friends-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LeaveServerDialog } from "@/components/leave-server-dialog";
@@ -35,7 +37,6 @@ import { useTranslations } from "next-intl";
 export default function Page() {
   // Using translations with namespace
   const t = useTranslations("demo");
-  const tCommon = useTranslations("common");
 
   return (
     <div className="mx-auto mb-32 flex max-w-6xl flex-col gap-12">
@@ -107,13 +108,20 @@ export default function Page() {
 
       <ServerMemberList members={mockServerMembers} />
 
-      <Chat messages={mockMessages} channelName="General" />
+      <Chat
+        messages={mockMessages}
+        channelName={mockServer.textChannels[0].name}
+      />
 
-      <LeaveServerDialog serverName="Server 1" />
-      <DeleteServerDialog serverName="Server 1" />
-      <CreateTextChannelDialog />
+      <LeaveServerDialog serverName={mockServer.serverName} />
+      <DeleteServerDialog serverName={mockServer.serverName} />
+      <CreateChannelDialog />
 
       <VoiceChannelPanel participants={mockVoiceParticipants} />
+
+      <FriendProfileDialog friend={mockFriendProfile}>
+        <Button variant="outline">{t("viewProfile")}</Button>
+      </FriendProfileDialog>
     </div>
   );
 }

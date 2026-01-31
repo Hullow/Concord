@@ -1,3 +1,5 @@
+"use client";
+
 import { MessageGroup } from "@/components/chat/message-group";
 import { groupMessages } from "@/lib/group-messages";
 import { Message } from "@/types/chat";

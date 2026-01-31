@@ -1,3 +1,5 @@
+"use client";
+
 import { Button } from "@/components/ui/button";
 import { useTranslations } from "next-intl";
 import { useRef } from "react";
@@ -11,7 +13,7 @@ export const MessageComposer = ({ channelName }: MessageComposerProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div
-      className="flex items-center justify-between gap-2 border"
+      className="flex items-center w-full justify-between gap-2 border"
       onClick={() => inputRef.current?.focus()}
     >
       <input

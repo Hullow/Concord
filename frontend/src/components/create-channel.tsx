@@ -27,24 +27,24 @@ export const CreateChannelDialog = ({}: CreateChannelDialogProps) => {
 
   return (
     <Dialog>
-      <DialogTrigger>
-        <Button>{t("createChannel")}</Button>
+      <DialogTrigger asChild>
+        <Button variant="outline">{t("createChannel")}</Button>
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t("createChannel")}</DialogTitle>
         </DialogHeader>
         <div className="space-y-8">
-          <RadioGroup defaultValue="comfortable" className="w-fit">
+          <RadioGroup defaultValue="text" className="w-fit">
             <Field orientation="horizontal">
-              <RadioGroupItem value="default" id="desc-r1" />
+              <RadioGroupItem value="text" id="desc-r1" />
               <FieldContent>
                 <FieldLabel htmlFor="desc-r1">{t("text")}</FieldLabel>
                 <FieldDescription>{t("textDescription")}</FieldDescription>
               </FieldContent>
             </Field>
             <Field orientation="horizontal">
-              <RadioGroupItem value="comfortable" id="desc-r2" />
+              <RadioGroupItem value="voice" id="desc-r2" />
               <FieldContent>
                 <FieldLabel htmlFor="desc-r2">{t("voice")}</FieldLabel>
                 <FieldDescription>{t("voiceDescription")}</FieldDescription>

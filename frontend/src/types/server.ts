@@ -1,7 +1,9 @@
+import { UserStatus } from "@/types/user";
+
 export type ServerMember = {
   username: string;
   avatarUrl: string;
-  status: "online" | "offline";
+  status: UserStatus;
   role: "owner" | "admin" | "member";
 };
 
