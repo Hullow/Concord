@@ -5,11 +5,15 @@ import {
   mockServer,
   mockServerMembers,
   mockServers,
+  mockVoiceParticipants,
 } from "@/app/mockdata";
 import { AvatarStatus } from "@/components/avatar-status";
 import { Chat } from "@/components/chat/chat";
+import { CreateTextChannelDialog } from "@/components/create-channel";
+import { DeleteServerDialog } from "@/components/delete-server-dialog";
 import { InviteFriendDialog } from "@/components/invite-friends-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { LeaveServerDialog } from "@/components/leave-server-dialog";
 import { ServerMemberList } from "@/components/server-member-list";
 import { ServerRail } from "@/components/server-rail";
 import { ServerSidebar } from "@/components/server-sidebar";
@@ -25,6 +29,7 @@ import {
 } from "@/components/ui/select";
 import { Body, Title } from "@/components/ui/typography";
 import { UserControlPanel } from "@/components/user-control-panel";
+import { VoiceChannelPanel } from "@/components/voice-channel-panel";
 import { useTranslations } from "next-intl";
 
 export default function Page() {
@@ -103,6 +108,12 @@ export default function Page() {
       <ServerMemberList members={mockServerMembers} />
 
       <Chat messages={mockMessages} channelName="General" />
+
+      <LeaveServerDialog serverName="Server 1" />
+      <DeleteServerDialog serverName="Server 1" />
+      <CreateTextChannelDialog />
+
+      <VoiceChannelPanel participants={mockVoiceParticipants} />
     </div>
   );
 }
