@@ -5,7 +5,7 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { IconArrowRight, IconPlus } from "@tabler/icons-react";
+import { IconArrowRight, IconPlus, IconUser } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
@@ -21,15 +21,11 @@ export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
 
   return (
     <div>
-      <RailItem tooltipContent={t("joinServer")}>
-        <IconArrowRight />
-      </RailItem>
-
-      <CreateServerDialog>
-        <RailItem tooltipContent={t("createServer")}>
-          <IconPlus />
+      <Link href={`/channels/me`}>
+        <RailItem tooltipContent={t("me")}>
+          <IconUser />
         </RailItem>
-      </CreateServerDialog>
+      </Link>
 
       <div className="flex flex-col gap-1">
         {servers.map((server) => (
@@ -45,6 +41,16 @@ export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
             </RailItem>
           </Link>
         ))}
+
+        <RailItem tooltipContent={t("joinServer")}>
+          <IconArrowRight />
+        </RailItem>
+
+        <CreateServerDialog>
+          <RailItem tooltipContent={t("createServer")}>
+            <IconPlus />
+          </RailItem>
+        </CreateServerDialog>
       </div>
     </div>
   );
