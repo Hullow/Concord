@@ -1,4 +1,5 @@
 import { Message } from "@/types/chat";
+import { DirectMessage } from "@/types/dm";
 import { Friend, FriendProfile } from "@/types/friend";
 import { Server, ServerMember } from "@/types/server";
 import { VoiceParticipant } from "@/types/voice-panel";
@@ -1184,5 +1185,57 @@ export const mockVoiceParticipants: VoiceParticipant[] = [
     username: "facoleur!",
     avatarUrl: "https://github.com/shadcn.png",
     isSpeaking: true,
+  },
+];
+
+export const mockDms: DirectMessage[] = [
+  {
+    id: "dm-1",
+    recipientId: 1,
+    recipientDisplayName: "Marline",
+    recipientUsername: "mjacmard0",
+    recipientAvatarUrl: "https://github.com/vercel.png",
+    recipientStatus: "online",
+    lastMessagePreview: "Hey! How's the project going?",
+    lastMessageAt: new Date("2026-01-30T14:30:00Z"),
+    unreadCount: 2,
+  },
+  {
+    id: "dm-2",
+    recipientId: 2,
+    recipientDisplayName: "Feodor",
+    recipientUsername: "fmcclancy1",
+    recipientAvatarUrl: "https://github.com/tailwindlabs.png",
+    recipientStatus: "offline",
+    lastMessagePreview: "Let me know when you're free",
+    lastMessageAt: new Date("2026-01-30T10:15:00Z"),
+  },
+  {
+    id: "dm-3",
+    recipientId: 3,
+    recipientDisplayName: "Lindie",
+    recipientUsername: "lburress2",
+    recipientAvatarUrl: "https://github.com/gaearon.png",
+    recipientStatus: "online",
+    lastMessagePreview: "Thanks for the help!",
+    lastMessageAt: new Date("2026-01-29T18:45:00Z"),
+  },
+  {
+    id: "dm-4",
+    recipientId: 4,
+    recipientDisplayName: "Angela",
+    recipientUsername: "ajankin3",
+    recipientAvatarUrl: "https://github.com/shadcn.png",
+    recipientStatus: "online",
+  },
+  {
+    id: "dm-5",
+    recipientId: 5,
+    recipientDisplayName: "Malva",
+    recipientUsername: "mtomini4",
+    recipientAvatarUrl: "https://github.com/kentcdodds.png",
+    recipientStatus: "offline",
+    lastMessagePreview: "See you tomorrow!",
+    lastMessageAt: new Date("2026-01-28T09:00:00Z"),
   },
 ];
