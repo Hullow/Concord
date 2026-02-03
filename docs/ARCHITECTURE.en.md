@@ -1,174 +1,162 @@
-# ARCHITECTURE.md — Transcendence (Discord Clone)
+# ARCHITECTURE.md — Concord
 
-## 1. Context and Objectives
+## 1. Document Objective
 
-Transcendence is a real-time web application inspired by modern communication platforms.  
-The project aims to design a distributed system that allows authenticated users to interact through text and voice exchanges, while managing social relationships (profiles, friends, statuses).
+This document describes the software architecture of the **Transcendence** project.  
+It serves as a **common reference** for the entire team to ensure a shared understanding of architectural decisions, component responsibilities, and design guidelines.
 
-The primary objective is **architectural**: to build a complete, **modular, and maintainable** web application with a clear separation of responsibilities between:
-- Frontend
-- Application Backend
-- Real-time Services
-- Persistence
+The main goals of this architecture are to:
+- structure the project in a **readable and maintainable** way
+- enable **efficient parallel development**
+- prevent architectural drift over time
+- centralize business logic and security rules
 
-In an academic context, the project involves:
-- technology choices imposed by the subject
-- a team without formal hierarchy
-- a strong need for architectural clarity to enable efficient parallel development
-
-The architecture prioritizes:
-- clear and readable module boundaries
-- simple integration between components
-- the ability to evolve without global refactoring
+This document **does not serve as implementation documentation**.  
+It defines **principles**, **boundaries**, and **constraints** that should guide all technical decisions.
 
 ---
 
-## 2. General Conventions
+## 2. Architectural Vision
 
-- The frontend must contain **no critical business logic**
-- Business logic and application security are **centralized in the Backend API**
-- Only the Persistence Layer may access databases directly
-- Internal modules must not expose services to the frontend
-- Each module’s responsibilities must remain strictly limited to its scope
+### 2.1 Guiding Principles
 
----
+- The **Domain Layer** is **independent** of any technology or framework.  
+- The **monolithic backend** contains business logic, orchestration, and adapters (HTTP, WebSocket, Persistence).  
+- **Adapters** (HTTP, WebSocket) only expose the domain use cases.  
+- The **frontend** contains no business logic, only UI and state management.  
+- **Authentication and authorization** are handled via middleware and are never mixed with business logic.  
+- All persistent data is managed through **repositories** or abstract interfaces to ensure testability.  
 
-## 3. Module Breakdown
+### 2.2 Justification of Choices
 
-### 3.1 Frontend — Web Client
-
-**Responsibility / Role**
-- Manage the user interface and visual state
-- Capture user actions
-- Consume application APIs and real-time streams
-
-**Exposes**
-- No services (consumer-only module)
+- Merge HTTP + WebSocket in the same backend to reduce complexity and avoid duplicating business logic.  
+- Removed separate “Realtime Service” and “Session Management” modules, as modern frameworks handle transport and ephemeral state.  
+- Backend structured as **Domain / Application / Infrastructure** to separate responsibilities and simplify maintenance.  
+- This approach balances **simplicity**, **academic clarity**, and **evolution potential**.
 
 ---
 
-### 3.2 Backend API — Application Server
+## 3. System Overview
 
-**Responsibility / Role**
-- Implement core business logic
-- Manage users, profiles, and social relationships
-- Validate business actions
-- Orchestrate interactions between services
+### 3.1 Main Components
 
-**Exposes**
-- Documented HTTP API
-- Application data schemas (DTOs)
+| Module        | Main Role                     | Exposes                        |
+|---------------|-------------------------------|--------------------------------|
+| Frontend      | User interface, UI state       | HTTP API calls, WebSocket      |
+| Backend       | Business logic, orchestration  | HTTP and WebSocket adapters    |
+| Infrastructure| Configuration and deployment   | Scripts, config files          |
 
 ---
 
-### 3.3 Auth / Identity — Identity Management
+### 3.2 Global Flow
 
-**Responsibility / Role**
-- Authenticate users
-- Manage sessions or tokens
-- Validate access rights
-
-**Exposes**
-- Authentication endpoints or services
-- Proofs of identity (tokens, sessions)
+1. **Frontend → Backend**: HTTP calls for business actions, WebSocket for real-time events.  
+2. **Backend → Domain**: orchestrate use cases, validate business rules, update data.  
+3. **Backend → Persistence**: access databases via abstract interfaces.  
+4. **Backend → Frontend**: return state and notifications via HTTP or WebSocket.  
+5. **Auth Middleware**: validate permissions on each request or event.
 
 ---
 
-### 3.4 Realtime Service — Real-Time Communication
+## 4. Backend — Internal Structure
 
-**Responsibility / Role**
-- Manage persistent connections (WebSocket or equivalent)
-- Transmit real-time messages and events
-- Manage user presence
+### 4.1 Domain Layer
 
-**Exposes**
-- Real-time communication protocol
-- Standardized events and messages
+- Contains only **business objects and rules**: users, messages, social relations, presence.  
+- **Depends on no technology** (no DB, no HTTP, no framework).  
+- Independently testable.
 
----
+### 4.2 Application Layer
 
-### 3.5 Session Management — Connection Management (internal)
+- Orchestration of **use cases** (login, sending messages, adding friends).  
+- Coordinates calls to domain and adapters.  
+- Contains **no infrastructure logic**.
 
-**Responsibility / Role**
-- Maintain the logical state of active connections
-- Associate user ↔ connection
-- Coordinate network transport and application logic
+### 4.3 Infrastructure Layer
 
-**Exposes**
-- Nothing (strictly internal module)
+#### 4.3.1 HTTP Adapter
+- Handles incoming HTTP requests.  
+- Transforms data for use cases.  
+- Applies middlewares (auth, logging, validation).
 
----
+#### 4.3.2 WebSocket Adapter
+- Handles WS connections.  
+- Maps WS events to use cases.  
+- Broadcasts business events to connected clients.
 
-### 3.6 Persistence Layer — Data Access
+#### 4.3.3 Auth
+- JWT / session middleware.  
+- Injects UserContext into use cases.
 
-**Responsibility / Role**
-- Store and retrieve user data, messages, and relationships
-- Ensure data consistency and transaction management
-
-**Exposes**
-- Data access interfaces (repositories, DAOs)
-
----
-
-### 3.7 Infrastructure / Configuration
-
-**Responsibility / Role**
-- Application deployment, configuration, and execution
-- Environment management and startup support
-
-**Exposes**
-- Configuration files and tools
+#### 4.3.4 Persistence
+- Repositories and ORM.  
+- Ensures consistency and manages transactions.
 
 ---
 
-## 4. Module Relationships and Communication
+## 5. Frontend
 
-The main interactions are as follows:
+### 5.1 Frontend Rules
 
-- Frontend -> Backend API: HTTP requests to execute business actions
-- Frontend -> Realtime Service: WebSocket connections for real-time exchanges
-- Realtime Service -> Auth / Identity: token validation
-- Realtime Service -> Backend API: validation of actions according to business logic
-- Backend API -> Auth / Identity: access rights verification
-- Backend API -> Persistence Layer: access to and storage of application data
-- Realtime Service <-> Session Management: connection lifecycle management
-- Backend API -> Realtime Service: broadcasting of application events
+- No business logic.  
+- Only UI state management (store, components).  
+- API calls centralized in `services/`.  
+- WebSocket communication limited to real-time events.
+
+### 5.2 Communication with Backend
+
+- HTTP for synchronous business actions.  
+- WebSocket for notifications and real-time streams.
 
 ---
 
-## 5. Technology Families (Examples)
+## 6. Authentication and Security
 
-### 5.1 Frontend
-- Languages: JavaScript, TypeScript
-- Paradigm: Single Page Application (SPA)
-- Possible tools: component-oriented UI frameworks
+- Auth middleware validates each request or event.  
+- Backend always receives a **secure UserContext**.  
+- All business decisions rely on this context, never on client-sent data.
 
-### 5.2 Backend API
-- Languages: Node.js, Python, Go, Java, Rust
-- Paradigm: REST API or equivalent
-- Application server–oriented frameworks
+---
 
-### 5.3 Auth / Identity
-- Protocols: JWT, OAuth2, sessions
-- Integrated backend implementation or dedicated service
-- Security-focused libraries
+## 7. State Management and Real-Time
 
-### 5.4 Realtime Service
-- Protocols: WebSocket or equivalent
-- Languages: Node.js, Go, Rust, C++
-- Paradigm: event-driven programming
+- User presence managed by use cases.  
+- WebSocket connections are ephemeral.  
+- Real-time events are notifications on existing use cases.
 
-### 5.5 Session Management
-- Internal implementation within the real-time service
-- State- and event-oriented structures
+---
 
-### 5.6 Persistence Layer
-- Relational databases (SQL)
-- Key-value cache
-- Abstract data access tools (ORMs, query builders)
+## 8. Data Management
 
-### 5.7 Infrastructure / Configuration
-- Containerization
-- Automation scripts
-- Configuration management tools
+- All data access goes through **repositories**.  
+- Backend guarantees transactional consistency.  
+- Relational database + key-value cache as needed.
 
+---
+
+## 9. Dependency Rules
+
+| Can depend on  | Domain | Application | Infrastructure |
+|----------------|--------|-------------|----------------|
+| Domain         | yes    | no          | no             |
+| Application    | yes    | yes         | no             |
+| Infrastructure | yes    | yes         | yes            |
+
+---
+
+## 10. Scalability and Known Limits
+
+- Architecture ready to support multiple adapters (e.g., mobile API) without changing the domain.  
+- Not optimized for millions of concurrent users; horizontal scaling or microservices would be needed in the future.  
+- User presence and state simplified to avoid over-architecting.
+
+---
+
+## 11. Glossary
+
+- **Domain**: business objects and rules.  
+- **Use Case / Application Layer**: orchestration of business operations.  
+- **Adapter / Infrastructure**: HTTP, WebSocket, persistence, config.  
+- **Frontend**: user interface, visual state, API calls.  
+- **UserContext**: user identity and access rights.  
+- **Repository**: data access interface.

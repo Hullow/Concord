@@ -89,3 +89,49 @@ Total: ~1h30
 - To do: we self-assign
 - Next call:
 **Monday 2 February 2026 - 2pm (1.5 hours, max 2 hours)**
+
+## Monday 2 Feb
+### Meeting plan
+- Length: **1 hour (limit: 1.5 hours, grand max: 2 hours)** (n.b. this is an optimistic target)
+- Topics to discuss:
+	- Plan next meeting (5min)
+	- POC milestone: presentation by Luca and discussion (20min)
+	- Integration roadmap: discussion (led by Ilia ?) (10-15min)
+	- Workflow: discussion led by Francis (15min)
+	- Organisation (if needed; 5min)
+
+### Meeting notes
+- Length: 1h45min
+#### Topics discussed
+- Next meeting: Sunday 8 February at 18:00 (5min) - 1.5 hours, max 2h
+- POC milestone (35 min)
+	- Discussion of whether the milestone is feasible for this Sunday
+	- Idea (Luca): have something basic, maybe not clean, maybe AI-designed, so we have something concrete to work on
+	- Discussion of authentication, websockets, VOIP vs only message implementation, database model, etc.
+	- we simplified the milestone
+- Integration roadmap: discussed during POC milestone
+- Authentication and integration: presentation by Chika (20min)
+- Frontend: Luca presented us the mock frontend (5min)
+- Frontend and tech stack discussion: single page app, fastify, react, expressjs, ... (10min)
+- Workflow: discussion on how to Contribute => use conventional commits also in issues, 
+led by Francis (25min)
+- Organisation: Docker/containerization will be done by Francis starting next week, following Ilia's documents (10min)
+
+## Sunday 8 Feb
+- Time: 18:00
+- Length: 1h30 limit, grand max 2h 
+### Plan
+- Fix next meeting (5min)
+- POC milestone discussion (1h)
+	- Backend presentation (Ilia) (10min)
+	- Frontend presentation (Luca) (10min)
+	- Authentication presentation (Chika) (10min)
+	- Database presentation (Francis) (10min)
+- Tech stack final decisions and integration roadmap ? (Ilia) (15min)
+- Workflow discussion (Francis) (15min)
+
+### Meeting notes
+- Length: 1h45min
+#### Topics discussed
+- Next meeting: 
+- POC milestone discussion
