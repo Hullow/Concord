@@ -1,24 +1,39 @@
 "use client";
 
 import { mockServers } from "@/app/mockdata";
+import { SearchInput } from "@/components/friend-list";
 import { ServerCard } from "@/components/server-card";
 import { Label } from "@/components/ui/typography";
 import { ServerWithCount } from "@/types/server";
 import { useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
 
 export default function DiscoverPage() {
   const t = useTranslations("discover");
 
   const servers: ServerWithCount[] = mockServers;
 
+  const [search, setSearch] = useState("");
+
+  const filteredServers = useMemo(() => {
+    return servers.filter((server) =>
+      server.serverName.toLowerCase().includes(search.toLowerCase()),
+    );
+  }, [servers, search]);
+
   return (
     <div className="w-full overflow-y-auto">
-      <div className="flex flex-row items-center gap-1">
+      <div className="flex flex-row items-center justify-between gap-1">
         <Label.Sm>{t("title")}</Label.Sm>
+        <SearchInput
+          value={search}
+          onChange={setSearch}
+          placeholder={t("searchPlaceholder")}
+        />
       </div>
 
       <div className="grid grid-cols-4 gap-4">
-        {servers.map((server) => (
+        {filteredServers.map((server) => (
           <ServerCard key={server.serverId} server={server} />
         ))}
       </div>
