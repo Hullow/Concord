@@ -1,10 +1,11 @@
 import { UserStatus } from "@/types/user";
 
 export type Friend = {
-  id: number;
+  id: string;
   displayName: string;
   username: string;
   avatarUrl: string;
+  status: UserStatus;
 };
 
 export type FriendProfile = {
@@ -13,4 +14,8 @@ export type FriendProfile = {
   avatarUrl: string;
   bio: string;
   status: UserStatus;
+};
+
+export type PendingRequest = Friend & {
+  direction: "sent" | "received";
 };

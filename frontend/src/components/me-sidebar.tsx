@@ -15,7 +15,7 @@ export const MeSidebar = () => {
     {
       label: t("friends"),
       icon: <IconUsers size={16} />,
-      href: "/channels/me/friends",
+      href: "/channels/me",
     },
     {
       label: t("pendingRequests"),

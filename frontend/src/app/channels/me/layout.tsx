@@ -12,7 +12,7 @@ export default async function ServerLayout({ children }: Props) {
         <MeSidebar />
       </div>
 
-      <div className="flex w-full flex-1">{children}</div>
+      <div className="flex h-full w-full flex-1">{children}</div>
     </>
   );
 }

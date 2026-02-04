@@ -1,5 +1,12 @@
 import { UserStatus } from "@/types/user";
 
+export type BaseServer = {
+  serverId: string;
+  serverName: string;
+  logoUrl?: string;
+  description: string;
+};
+
 export type ServerMember = {
   username: string;
   avatarUrl: string;
@@ -7,20 +14,26 @@ export type ServerMember = {
   role: "owner" | "admin" | "member";
 };
 
-export type Server = {
-  serverId: string;
-  serverName: string;
+export type ServerWithChannels = BaseServer & {
   voiceChannels: VoiceChannel[];
   textChannels: TextChannel[];
+};
+
+export type ServerWithCount = BaseServer & {
+  onlineCount: number;
+  membersCount: number;
+};
+
+export type ServerWithMembers = BaseServer & {
   members: ServerMember[];
 };
 
-export type Channel = {
+export type BaseChannel = {
   id: string;
   name: string;
   users: ServerMember[];
 };
 
-export type VoiceChannel = Channel & {};
+export type VoiceChannel = BaseChannel & {};
 
-export type TextChannel = Channel & {};
+export type TextChannel = BaseChannel & {};
