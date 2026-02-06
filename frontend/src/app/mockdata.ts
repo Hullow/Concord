@@ -1,7 +1,13 @@
 import { Message } from "@/types/chat";
 import { DirectMessage } from "@/types/dm";
 import { Friend, FriendProfile, PendingRequest } from "@/types/friend";
-import { Server, ServerMember, ServerWithCount } from "@/types/server";
+import {
+  ServerMember,
+  ServerWithChannels,
+  ServerWithCount,
+  ServerWithMembers,
+} from "@/types/server";
+import { SettingSection } from "@/types/settings";
 import { UserControlPanelSetup } from "@/types/user";
 import { VoiceParticipant } from "@/types/voice-panel";
 
@@ -233,7 +239,7 @@ export const mockServerMembers: ServerMember[] = [
   },
 ];
 
-export const mockServer: Server = {
+export const mockServer: ServerWithChannels & ServerWithMembers = {
   serverId: "alpha-1",
   serverName: "Concord Labs",
   voiceChannels: [
@@ -670,4 +676,62 @@ export const mockSetup: UserControlPanelSetup = {
   isMicrophoneMuted: false,
   isHeadphonesMuted: false,
   isInVoiceChannel: false,
+};
+
+export const mockSettings: SettingSection = {
+  id: "account",
+  title: "Account",
+  rows: [
+    {
+      id: "email",
+      label: "Email",
+      value: "email@email.com",
+      modal: {
+        title: "Change email",
+        type: "email",
+      },
+    },
+    {
+      id: "displayName",
+      label: "Display name",
+      value: "Facoleur",
+      modal: {
+        title: "Change display name",
+        type: "text",
+      },
+    },
+    {
+      id: "password",
+      label: "Password",
+      value: "••••••••",
+      display: "••••••••",
+      modal: {
+        title: "Change password",
+        type: "password",
+      },
+    },
+    {
+      id: "language",
+      label: "Language",
+      value: "en",
+      modal: {
+        title: "Change language",
+        type: "select",
+        options: [
+          { label: "English", value: "en" },
+          { label: "Français", value: "fr" },
+        ],
+      },
+    },
+    {
+      id: "deleteAccount",
+      label: "Delete account",
+      value: "",
+      modal: {
+        title: "Delete account",
+        type: "confirm",
+        danger: true,
+      },
+    },
+  ],
 };

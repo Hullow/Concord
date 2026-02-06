@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { UserSettings } from "@/components/user-settings";
 import { useTranslations } from "next-intl";
 
 type UserSettingsDialogProps = {
@@ -23,7 +24,7 @@ export const UserSettingsDialog = ({ children }: UserSettingsDialogProps) => {
         <DialogHeader>
           <DialogTitle>{t("userSettings")}</DialogTitle>
         </DialogHeader>
-        <div>this is settings content</div>
+        <UserSettings />
       </DialogContent>
     </Dialog>
   );

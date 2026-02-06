@@ -4,7 +4,7 @@ export type BaseServer = {
   serverId: string;
   serverName: string;
   logoUrl?: string;
-  description: string;
+  description?: string;
 };
 
 export type ServerMember = {
