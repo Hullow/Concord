@@ -2,6 +2,7 @@ import { AvatarStatus } from "@/components/avatar-status";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
+import { UserSettingsDialog } from "@/components/user-settings-dialog";
 import { UserControlPanelSetup } from "@/types/user";
 import {
   IconChevronDown,
@@ -65,9 +66,11 @@ export const UserControlPanel = ({ setup }: UserControlPanelProps) => {
               <IconChevronDown />
             </Button>
           </ButtonGroup>
-          <Button variant="ghost" size="icon-sm">
-            <IconSettings />
-          </Button>
+          <UserSettingsDialog>
+            <Button variant="ghost" size="icon-sm">
+              <IconSettings />
+            </Button>
+          </UserSettingsDialog>
         </div>
       </div>
     </div>
