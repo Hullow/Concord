@@ -2,6 +2,7 @@ import { AvatarStatus } from "@/components/avatar-status";
 import { Button } from "@/components/ui/button";
 import { ButtonGroup } from "@/components/ui/button-group";
 import { Label } from "@/components/ui/typography";
+import { UserControlPanelSetup } from "@/types/user";
 import {
   IconChevronDown,
   IconHeadphones,
@@ -14,21 +15,15 @@ import {
 import { useTranslations } from "next-intl";
 
 type UserControlPanelProps = {
-  isMicrophoneMuted: boolean;
-  isHeadphonesMuted: boolean;
-  isInVoiceChannel: boolean;
+  setup: UserControlPanelSetup;
 };
 
-export const UserControlPanel = ({
-  isMicrophoneMuted,
-  isHeadphonesMuted,
-  isInVoiceChannel,
-}: UserControlPanelProps) => {
+export const UserControlPanel = ({ setup }: UserControlPanelProps) => {
   const t = useTranslations("userControlPanel");
 
   return (
     <div>
-      {isInVoiceChannel && (
+      {setup.isInVoiceChannel && (
         <div className="flex flex-row items-center justify-between gap-2">
           <Label.Sm>{t("voiceConnected")}</Label.Sm>
 
@@ -48,7 +43,11 @@ export const UserControlPanel = ({
         <div className="flex items-center gap-2">
           <ButtonGroup hoverAll>
             <Button variant="ghost" size="icon-sm">
-              {isMicrophoneMuted ? <IconMicrophoneOff /> : <IconMicrophone />}
+              {setup.isMicrophoneMuted ? (
+                <IconMicrophoneOff />
+              ) : (
+                <IconMicrophone />
+              )}
             </Button>
             <Button variant="ghost" size="icon-sm" className="w-4">
               <IconChevronDown />
@@ -56,7 +55,11 @@ export const UserControlPanel = ({
           </ButtonGroup>
           <ButtonGroup hoverAll>
             <Button variant="ghost" size="icon-sm">
-              {isHeadphonesMuted ? <IconHeadphonesOff /> : <IconHeadphones />}
+              {setup.isHeadphonesMuted ? (
+                <IconHeadphonesOff />
+              ) : (
+                <IconHeadphones />
+              )}
             </Button>
             <Button variant="ghost" size="icon-sm" className="w-4">
               <IconChevronDown />

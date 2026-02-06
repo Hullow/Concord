@@ -1,14 +1,18 @@
 "use client";
 
-import { mockDms } from "@/app/mockdata";
 import { DmsList } from "@/components/dms-list";
 import { Label } from "@/components/ui/typography";
+import { DirectMessage } from "@/types/dm";
 import { IconHandLoveYou, IconMessage, IconUsers } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { NewDmDialog } from "./new-dm-dialog";
 
-export const MeSidebar = () => {
+type MeSidebarProps = {
+  directMessages: DirectMessage[];
+};
+
+export const MeSidebar = ({ directMessages }: MeSidebarProps) => {
   const t = useTranslations("me");
 
   const linkItems = [
@@ -46,9 +50,7 @@ export const MeSidebar = () => {
           </NewDmDialog>
         </div>
       </div>
-      <DmsList dms={mockDms} />
+      <DmsList dms={directMessages} />
     </div>
   );
 };
-
-// --- Dumb/Presentational Components ---
