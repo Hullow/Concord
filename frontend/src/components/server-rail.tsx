@@ -40,18 +40,18 @@ export const ServerRail = ({ servers }: { servers: ServerWithCount[] }) => {
             </Link>
           ))}
         </div>
-      </div>
-      <Link href={`/discover`}>
-        <RailItem tooltipContent={t("joinServer")}>
-          <IconArrowRight />
-        </RailItem>
-      </Link>
+        <Link href={`/discover`}>
+          <RailItem tooltipContent={t("joinServer")}>
+            <IconArrowRight />
+          </RailItem>
+        </Link>
 
-      <CreateServerDialog>
-        <RailItem tooltipContent={t("createServer")}>
-          <IconPlus />
-        </RailItem>
-      </CreateServerDialog>
+        <CreateServerDialog>
+          <RailItem tooltipContent={t("createServer")}>
+            <IconPlus />
+          </RailItem>
+        </CreateServerDialog>
+      </div>
     </div>
   );
 };

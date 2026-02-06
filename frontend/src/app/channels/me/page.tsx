@@ -1,6 +1,7 @@
 "use client";
 
 import { mockFriends } from "@/app/mockdata";
+import { AddFriendDialog } from "@/components/add-friend-dialog";
 import {
   FriendActionDropdown,
   FriendListItem,
@@ -50,7 +51,9 @@ export default function FriendsPage() {
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabId)}
         />
-        <Button size={"xs"}>{t("addFriend")}</Button>
+        <AddFriendDialog
+          trigger={<Button size={"xs"}>{t("addFriend")}</Button>}
+        />
       </div>
 
       <div className="flex h-full flex-1 flex-col">
