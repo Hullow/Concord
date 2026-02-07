@@ -2,7 +2,7 @@
 
 import { MessageGroup } from "@/components/chat/message-group";
 import { groupMessages } from "@/lib/group-messages";
-import { Message } from "@/types/chat";
+import type { Message } from "@/types/messages";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRef } from "react";
 
