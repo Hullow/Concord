@@ -163,6 +163,11 @@ with integration.
 ### Workflow discussion (Francis)
 - not discussed
 
-### Meeting plan: next time
-- Ilia: present the framework decision
+
+## Sun 15 Feb - Frameworks meeting
+Time: 17:00
+Length: 1h30, grand max 2h
+
+### Meeting plan
+- Ilia: present the frameworks decision
 - Discussion: containerization + integration
