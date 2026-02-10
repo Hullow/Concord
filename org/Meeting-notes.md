@@ -117,9 +117,9 @@ Total: ~1h30
 led by Francis (25min)
 - Organisation: Docker/containerization will be done by Francis starting next week, following Ilia's documents (10min)
 
-## Sunday 8 Feb
-- Time: 18:00
-- Length: 1h30 limit, grand max 2h 
+## Tue 10 Feb
+- Time: 17:30
+- Length: 1h30 limit, grand max 2h
 ### Plan
 - Fix next meeting (5min)
 - POC milestone discussion (1h)
@@ -130,8 +130,39 @@ led by Francis (25min)
 - Tech stack final decisions and integration roadmap ? (Ilia) (15min)
 - Workflow discussion (Francis) (15min)
 
-### Meeting notes
-- Length: 1h45min
-#### Topics discussed
-- Next meeting: 
-- POC milestone discussion
+### Meeting notes - Tue 10 Feb
+- Effective time: 1h45
+
+### Backend presentation (Ilia)
+(20min)
+- Spent time learning Typescript
+- Minimal project/folder structure
+- Made a live prototype to test Websockets and implement the architecture (no login, just a little messenger app with multiple users)
+- Chika can set up a scaffolding. What would be easy is exposing API to nginx (?). Shows us his Docker Compose. Says it would be easier to start
+with integration. 
+- Discussion on integration: nginx as request router vs microservices architecture, ... Luca: maybe there is something higher-level and easier to manage than nginx
+- Discussion on backend stack
+
+### Frontend presentation (Luca)
+- Connection with Websockets, using Tanstack Query (great for fetching data on the frontend)
+- Sockets: 
+- DM discussion:
+	- open/closed: frontend, not backend
+	- if closed DM => disappears from UI, but the messages are not deleted, and if we reopen it, we see the messages again
+
+### Authentication presentation (Chika)
+- Showed us the structure and workflow again
+
+### Database presentation (Francis)
+- Chika: Prisma and Keycloak give uuid. But n.b.: Keycloak is meant as a gateway for authentication, issuing tokens. Username etc. must still be stored in the db.
+
+### Tech stack final decisions and integration roadmap ? (Ilia)
+- tech stack final decision: for next meeting
+- integration roadmap: during/after next meeting
+
+### Workflow discussion (Francis)
+- not discussed
+
+### Meeting plan: next time
+- Ilia: present the framework decision
+- Discussion: containerization + integration
