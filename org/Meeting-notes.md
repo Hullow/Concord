@@ -133,36 +133,34 @@ led by Francis (25min)
 ### Meeting notes - Tue 10 Feb
 - Effective time: 1h45
 
-### Backend presentation (Ilia)
-(20min)
-- Spent time learning Typescript
-- Minimal project/folder structure
-- Made a live prototype to test Websockets and implement the architecture (no login, just a little messenger app with multiple users)
-- Chika can set up a scaffolding. What would be easy is exposing API to nginx (?). Shows us his Docker Compose. Says it would be easier to start
-with integration. 
-- Discussion on integration: nginx as request router vs microservices architecture, ... Luca: maybe there is something higher-level and easier to manage than nginx
-- Discussion on backend stack
+- Backend presentation (Ilia):
+	- Spent time learning Typescript
+	- Minimal project/folder structure
+	- Made a live prototype to test Websockets and implement the architecture (no login, just a little messenger app with multiple users)
+	- Chika can set up a scaffolding. What would be easy is exposing API to nginx (?). Shows us his Docker Compose. Says it would be easier to start
+	with integration. 
+	- Discussion on integration: nginx as request router vs microservices architecture, ... Luca: maybe there is something higher-level and easier to manage than nginx
+	- Discussion on backend stack
 
-### Frontend presentation (Luca)
-- Connection with Websockets, using Tanstack Query (great for fetching data on the frontend)
-- Sockets: 
-- DM discussion:
-	- open/closed: frontend, not backend
-	- if closed DM => disappears from UI, but the messages are not deleted, and if we reopen it, we see the messages again
+- Frontend presentation (Luca):
+	- Connection with Websockets, using Tanstack Query (great for fetching data on the frontend)
+	- Sockets: 
+	- DM discussion:
+		- open/closed: frontend, not backend
+		- if closed DM => disappears from UI, but the messages are not deleted, and if we reopen it, we see the messages again
 
-### Authentication presentation (Chika)
-- Showed us the structure and workflow again
+- Authentication presentation (Chika):
+	- Showed us the structure and workflow again
 
-### Database presentation (Francis)
-- Chika: Prisma and Keycloak give uuid. But n.b.: Keycloak is meant as a gateway for authentication, issuing tokens. Username etc. must still be stored in the db.
+- Database presentation (Francis)
+	- showed ER diagram and relational model
+	- Chika: Prisma and Keycloak give uuid. But n.b.: Keycloak is meant as a gateway for authentication, issuing tokens. Username etc. must still be stored in the db.
 
-### Tech stack final decisions and integration roadmap ? (Ilia)
-- tech stack final decision: for next meeting
-- integration roadmap: during/after next meeting
+- Tech stack final decisions and integration roadmap ? (Ilia):
+	- tech stack final decision: for next meeting
+	- integration roadmap: during/after next meeting
 
-### Workflow discussion (Francis)
-- not discussed
-
+- Workflow discussion (Francis): not discussed
 
 ## Sun 15 Feb - Frameworks meeting
 Time: 17:00
