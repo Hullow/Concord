@@ -1,6 +1,5 @@
 "use client";
 
-// hooks/useDirectMessages.ts
 import type { UseMessagesReturn } from "@/types/messages";
 import { useMessages } from "./use-messages";
 
