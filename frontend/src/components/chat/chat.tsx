@@ -3,16 +3,17 @@
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";
-import { useDirectMessages } from "@/hooks/messages/use-direct-messages";
+import { UseMessagesReturn } from "@/types/messages";
 import { IconHash } from "@tabler/icons-react";
 
 type ChatProps = {
   channelName: string;
   roomId: string;
+  useMessages: (roomId: string) => UseMessagesReturn;
 };
 
-const Chat = ({ channelName, roomId }: ChatProps) => {
-  const { messages, sendMessage } = useDirectMessages(roomId);
+const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
+  const { messages, sendMessage } = useMessages(roomId);
 
   return (
     <div className="flex w-full flex-col">
