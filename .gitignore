@@ -3,5 +3,5 @@
 **/Transcendence-subject.md
 **/ARCHITECTURE.fr.md
 **/.DS_Store
-**/.cursor
-**/.vscode
+wiki/
+.vscode/
