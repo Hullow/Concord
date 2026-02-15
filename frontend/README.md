@@ -58,3 +58,9 @@ frontend/
 - ESLint
 - Prettier
 
+
+## I18n
+generate the types
+```
+node scripts/generate-i18n-types.mjsnpm run i18n:types
+```
