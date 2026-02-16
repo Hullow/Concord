@@ -1,0 +1,366 @@
+{
+  "messages": [
+    {
+      "id": "m-1",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Morning team! Here's the plan for today.",
+      "createdAt": "2026-01-29T08:42:00Z"
+    },
+    {
+      "id": "m-2",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "I'll drop the docs link after standup.",
+      "createdAt": "2026-01-29T08:42:30Z"
+    },
+    {
+      "id": "m-3",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Thanks! I can review the chat layout.",
+      "createdAt": "2026-01-29T08:43:10Z"
+    },
+    {
+      "id": "m-4",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "Anyone up for a quick design sync at 10:00?",
+      "createdAt": "2026-01-29T08:44:02Z"
+    },
+    {
+      "id": "m-5",
+      "author": "Milo",
+      "authorAvatarUrl": "https://github.com/tailwindlabs.png",
+      "content": "I can prep the agenda if needed.",
+      "createdAt": "2026-01-29T08:44:21Z"
+    },
+    {
+      "id": "m-6",
+      "author": "Jun",
+      "authorAvatarUrl": "https://github.com/gaearon.png",
+      "content": "I'm in. Let's cover sidebar states and avatars.",
+      "createdAt": "2026-01-29T08:45:05Z"
+    },
+    {
+      "id": "m-7",
+      "author": "Facoleur",
+      "authorAvatarUrl": "https://github.com/shadcn.png",
+      "content": "Perfect. I'll open a checklist thread.",
+      "createdAt": "2026-01-29T08:46:18Z"
+    },
+    {
+      "id": "m-8",
+      "author": "Ari",
+      "authorAvatarUrl": "https://github.com/vercel.png",
+      "content": "Added UI mock notes to the drive.",
+      "createdAt": "2026-01-29T08:47:02Z"
+    }
+  ],
+  "servers": [
+    {
+      "id": "server-1",
+      "serverName": "Concord Labs",
+      "onlineCount": 3,
+      "membersCount": 4,
+      "description": "The main development server",
+      "logoUrl": "https://github.com/shadcn.png"
+    },
+    {
+      "id": "server-2",
+      "serverName": "Design Ops",
+      "onlineCount": 13,
+      "membersCount": 100,
+      "description": "This is a description of the server",
+      "logoUrl": "https://github.com/tailwindlabs.png"
+    },
+    {
+      "id": "server-3",
+      "serverName": "Frontend Guild",
+      "onlineCount": 7,
+      "membersCount": 100,
+      "description": "This is a description of the server"
+    },
+    {
+      "id": "server-4",
+      "serverName": "Night Owls",
+      "onlineCount": 3,
+      "membersCount": 100,
+      "description": "This is a description of the server"
+    }
+  ],
+  "members": [
+    {
+      "id": "member-1",
+      "username": "Facoleur",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "status": "online",
+      "role": "owner"
+    },
+    {
+      "id": "member-2",
+      "username": "Ari",
+      "avatarUrl": "https://github.com/vercel.png",
+      "status": "online",
+      "role": "admin"
+    },
+    {
+      "id": "member-3",
+      "username": "Milo",
+      "avatarUrl": "https://github.com/tailwindlabs.png",
+      "status": "offline",
+      "role": "member"
+    },
+    {
+      "id": "member-4",
+      "username": "Jun",
+      "avatarUrl": "https://github.com/gaearon.png",
+      "status": "online",
+      "role": "member"
+    }
+  ],
+  "channels": [
+    {
+      "id": "voice-1",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Sprint Room"
+    },
+    {
+      "id": "voice-2",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Design Corner"
+    },
+    {
+      "id": "voice-3",
+      "serverId": "server-1",
+      "type": "voice",
+      "name": "Lounge"
+    },
+    {
+      "id": "text-1",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "announcements"
+    },
+    {
+      "id": "text-2",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "general"
+    },
+    {
+      "id": "text-3",
+      "serverId": "server-1",
+      "type": "text",
+      "name": "design"
+    }
+  ],
+  "friends": [
+    {
+      "id": "1",
+      "displayName": "Marline",
+      "username": "mjacmard0",
+      "avatarUrl": "http://pen.io/suspendisse/potenti/cras.jpg",
+      "status": "offline"
+    },
+    {
+      "id": "2",
+      "displayName": "Feodor",
+      "username": "fmcclancy1",
+      "avatarUrl": "https://wikipedia.org/risus/auctor/sed/tristique/in.xml",
+      "status": "offline"
+    },
+    {
+      "id": "3",
+      "displayName": "Lindie",
+      "username": "lburress2",
+      "avatarUrl": "http://salon.com/nulla/ac/enim/in/tempor.png",
+      "status": "offline"
+    },
+    {
+      "id": "4",
+      "displayName": "Angela",
+      "username": "ajankin3",
+      "avatarUrl": "https://google.co.jp/etiam/faucibus.jpg",
+      "status": "online"
+    },
+    {
+      "id": "5",
+      "displayName": "Malva",
+      "username": "mtomini4",
+      "avatarUrl": "https://wisc.edu/mi/pede/malesuada/in.jsp",
+      "status": "online"
+    },
+    {
+      "id": "150",
+      "displayName": "Desiri",
+      "username": "dpordall45",
+      "avatarUrl": "http://addtoany.com/platea/dictumst/etiam/faucibus/cursus/urna/ut.jsp",
+      "status": "online"
+    }
+  ],
+  "friendProfile": {
+    "username": "facoleur",
+    "avatarUrl": "https://github.com/shadcn.png",
+    "status": "online",
+    "displayName": "Facoleur",
+    "bio": "I am a software engineer"
+  },
+  "voiceParticipants": [
+    {
+      "id": "vp-1",
+      "username": "facoleur!",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "isSpeaking": true
+    }
+  ],
+  "dms": [
+    {
+      "id": "dm-1",
+      "recipientId": 1,
+      "recipientDisplayName": "Marline",
+      "recipientUsername": "mjacmard0",
+      "recipientAvatarUrl": "https://github.com/vercel.png",
+      "recipientStatus": "online",
+      "lastMessagePreview": "Hey! How's the project going?",
+      "lastMessageAt": "2026-01-30T14:30:00Z",
+      "unreadCount": 2
+    },
+    {
+      "id": "dm-2",
+      "recipientId": 2,
+      "recipientDisplayName": "Feodor",
+      "recipientUsername": "fmcclancy1",
+      "recipientAvatarUrl": "https://github.com/tailwindlabs.png",
+      "recipientStatus": "offline",
+      "lastMessagePreview": "Let me know when you're free",
+      "lastMessageAt": "2026-01-30T10:15:00Z"
+    },
+    {
+      "id": "dm-3",
+      "recipientId": 3,
+      "recipientDisplayName": "Lindie",
+      "recipientUsername": "lburress2",
+      "recipientAvatarUrl": "https://github.com/gaearon.png",
+      "recipientStatus": "online",
+      "lastMessagePreview": "Thanks for the help!",
+      "lastMessageAt": "2026-01-29T18:45:00Z"
+    },
+    {
+      "id": "dm-4",
+      "recipientId": 4,
+      "recipientDisplayName": "Angela",
+      "recipientUsername": "ajankin3",
+      "recipientAvatarUrl": "https://github.com/shadcn.png",
+      "recipientStatus": "online"
+    },
+    {
+      "id": "dm-5",
+      "recipientId": 5,
+      "recipientDisplayName": "Malva",
+      "recipientUsername": "mtomini4",
+      "recipientAvatarUrl": "https://github.com/kentcdodds.png",
+      "recipientStatus": "offline",
+      "lastMessagePreview": "See you tomorrow!",
+      "lastMessageAt": "2026-01-28T09:00:00Z"
+    }
+  ],
+  "pendingRequests": [
+    {
+      "id": "pending-request-1",
+      "displayName": "Marline",
+      "username": "mjacmard0",
+      "avatarUrl": "https://github.com/vercel.png",
+      "status": "online",
+      "direction": "received"
+    },
+    {
+      "id": "pending-request-2",
+      "displayName": "Feodor",
+      "username": "fmcclancy1",
+      "avatarUrl": "https://github.com/tailwindlabs.png",
+      "status": "offline",
+      "direction": "received"
+    },
+    {
+      "id": "pending-request-3",
+      "displayName": "Jun",
+      "username": "jundev",
+      "avatarUrl": "https://github.com/gaearon.png",
+      "status": "online",
+      "direction": "sent"
+    },
+    {
+      "id": "pending-request-4",
+      "displayName": "Kai",
+      "username": "kaidesign",
+      "avatarUrl": "https://github.com/shadcn.png",
+      "status": "offline",
+      "direction": "sent"
+    }
+  ],
+  "setup": {
+    "isMicrophoneMuted": false,
+    "isHeadphonesMuted": false,
+    "isInVoiceChannel": false
+  },
+  "settings": {
+    "id": "account",
+    "title": "Account",
+    "rows": [
+      {
+        "id": "email",
+        "label": "Email",
+        "value": "email@email.com",
+        "modal": {
+          "title": "Change email",
+          "type": "email"
+        }
+      },
+      {
+        "id": "displayName",
+        "label": "Display name",
+        "value": "Facoleur",
+        "modal": {
+          "title": "Change display name",
+          "type": "text"
+        }
+      },
+      {
+        "id": "password",
+        "label": "Password",
+        "value": "••••••••",
+        "display": "••••••••",
+        "modal": {
+          "title": "Change password",
+          "type": "password"
+        }
+      },
+      {
+        "id": "language",
+        "label": "Language",
+        "value": "en",
+        "modal": {
+          "title": "Change language",
+          "type": "select",
+          "options": [
+            { "label": "English", "value": "en" },
+            { "label": "Français", "value": "fr" }
+          ]
+        }
+      },
+      {
+        "id": "deleteAccount",
+        "label": "Delete account",
+        "value": "",
+        "modal": {
+          "title": "Delete account",
+          "type": "confirm",
+          "danger": true
+        }
+      }
+    ]
+  }
+}
