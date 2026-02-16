@@ -1,90 +1,38 @@
-"use server";
+import getAuthHeader from "@/services/get-auth-header";
 
-import axios, { AxiosError, AxiosInstance, CreateAxiosDefaults } from "axios";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-declare module "axios" {
-  export interface AxiosRequestConfig {
-    authRequired?: boolean;
+async function fetchAPI<T>(
+  endpoint: string,
+  options?: RequestInit & { auth?: boolean },
+): Promise<T> {
+  const { auth = true, headers, ...rest } = options ?? {};
+
+  const res = await fetch(`${BASE_URL}${endpoint}`, {
+    headers: {
+      "Content-Type": "application/json",
+      ...(auth && (await getAuthHeader())),
+      ...headers,
+    },
+    ...rest,
+  });
+
+  if (!res.ok) {
+    throw res;
   }
+
+  return res.json();
 }
 
-type Fetcher = AxiosInstance & {
-  setBearerToken: (accessToken: string) => void;
+export const api = {
+  get: <T>(url: string, opts?: RequestInit) =>
+    fetchAPI<T>(url, { method: "GET", ...opts }),
+  post: <T>(url: string, body: unknown, opts?: RequestInit) =>
+    fetchAPI<T>(url, { method: "POST", body: JSON.stringify(body), ...opts }),
+  put: <T>(url: string, body: unknown, opts?: RequestInit) =>
+    fetchAPI<T>(url, { method: "PUT", body: JSON.stringify(body), ...opts }),
+  patch: <T>(url: string, body: unknown, opts?: RequestInit) =>
+    fetchAPI<T>(url, { method: "PATCH", body: JSON.stringify(body), ...opts }),
+  delete: <T>(url: string, opts?: RequestInit) =>
+    fetchAPI<T>(url, { method: "DELETE", ...opts }),
 };
-
-const createHttpClient = (config: CreateAxiosDefaults): Fetcher => {
-  const client = axios.create(config) as Fetcher;
-
-  client.defaults.headers["Origin"] = process.env.NEXT_PUBLIC_FRONTEND_URL!;
-
-  client.interceptors.request.use(
-    (request) => {
-      if (request.authRequired) {
-        request.headers.Authorization = `Bearer ${getAuthTokens().accessToken}`;
-      }
-
-      if (request.headers["Content-Type"] === "multipart/form-data") {
-        return request;
-      }
-
-      if (request.data) {
-        request.data = snakecaseKeys(request.data, { deep: true });
-      }
-
-      if (request.params) {
-        const excludeKeys = Object.keys(request.params).filter((key) =>
-          key.includes("__"),
-        );
-
-        request.params = snakecaseKeys(request.params, {
-          deep: true,
-          exclude: excludeKeys,
-        });
-      }
-
-      return request;
-    },
-    (error) => {
-      return Promise.reject(error);
-    },
-  );
-
-  client.interceptors.response.use(
-    (response) => {
-      if (response.data && typeof response.data === "object") {
-        response.data = camelcaseKeys(response.data, { deep: true });
-      }
-      return response;
-    },
-
-    async (error: AxiosError) => {
-      const originalRequest = error.config;
-
-      if (
-        !(
-          error.response?.status === 401 &&
-          originalRequest &&
-          "_retry" in originalRequest
-        )
-      ) {
-        return;
-      }
-
-      try {
-        const { refreshToken } = getAuthTokens();
-        const newAccessToken = await refreshAuthTokens(refreshToken);
-
-        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-        return client(originalRequest);
-      } catch {
-        return Promise.reject(error);
-      }
-    },
-  );
-
-  return client;
-};
-
-export const fetcher = createHttpClient({
-  baseURL: process.env.NEXT_PUBLIC_API_BASE_URL!,
-});
