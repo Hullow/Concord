@@ -1,6 +1,5 @@
 "use client";
 
-import { mockFriends } from "@/app/mockdata";
 import { AddFriendDialog } from "@/components/add-friend-dialog";
 import {
   FriendActionDropdown,
@@ -10,6 +9,7 @@ import {
 } from "@/components/friend-list";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";
+import useFriends from "@/hooks/friends/use-friends";
 import { matchesSearch } from "@/lib/match-search";
 import { Friend } from "@/types/friend";
 import { IconDots, IconMessage } from "@tabler/icons-react";
@@ -31,14 +31,15 @@ export default function FriendsPage() {
   const [activeTab, setActiveTab] = useState<TabId>("online");
   const [search, setSearch] = useState("");
 
-  // Mock data - replace with real data
-  const friends: Friend[] = mockFriends;
+  const { data: friends } = useFriends();
 
   const filteredFriends = useMemo(() => {
     const tabFilter = tabFilters[activeTab];
 
-    return friends.filter(
-      (friend) => tabFilter(friend) && matchesSearch<Friend>(friend, search),
+    return (
+      friends?.filter(
+        (friend) => tabFilter(friend) && matchesSearch<Friend>(friend, search),
+      ) ?? []
     );
   }, [friends, activeTab, search]);
 

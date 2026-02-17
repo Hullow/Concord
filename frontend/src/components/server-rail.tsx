@@ -5,12 +5,12 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { ServerWithCount } from "@/types/server";
+import { BaseServer } from "@/types/server";
 import { IconArrowRight, IconPlus, IconUser } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-export const ServerRail = ({ servers }: { servers: ServerWithCount[] }) => {
+export const ServerRail = ({ servers }: { servers: BaseServer[] }) => {
   const t = useTranslations("server");
 
   return (

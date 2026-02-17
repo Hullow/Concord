@@ -1,6 +1,12 @@
-import { mockServer } from "@/app/mockdata";
 import { ServerSidebar } from "@/components/server-sidebar";
+import useServerDetail from "@/hooks/servers/use-server-detail";
+import { useParams } from "next/navigation";
 
 export default function ServerSidebarSlot() {
-  return <ServerSidebar server={mockServer} />;
+  const params = useParams();
+
+  const serverId = params.serverId as string;
+  const { data: server } = useServerDetail(serverId);
+
+  return <ServerSidebar server={server} />;
 }

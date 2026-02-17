@@ -17,7 +17,7 @@ export function useSocket(): SocketContext {
   const [connected, setConnected] = useState(false);
 
   useEffect(() => {
-    const socket = io("http://localhost:3001", {
+    const socket = io("http://localhost:3002", {
       transports: ["websocket"],
     });
 

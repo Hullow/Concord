@@ -1,4 +1,4 @@
-import { Message } from "@/types/chat";
+import { Message } from "@/types/messages";
 import { DirectMessage } from "@/types/dm";
 import { Friend, FriendProfile, PendingRequest } from "@/types/friend";
 import {
@@ -12,27 +12,6 @@ import { UserControlPanelSetup } from "@/types/user";
 import { VoiceParticipant } from "@/types/voice-panel";
 
 export const mockMessages: Message[] = [
-  {
-    id: "m-1",
-    author: "Facoleur",
-    authorAvatarUrl: "https://github.com/shadcn.png",
-    content: "Morning team! Here's the plan for today.",
-    createdAt: new Date("2026-01-29T08:42:00Z"),
-  },
-  {
-    id: "m-1",
-    author: "Facoleur",
-    authorAvatarUrl: "https://github.com/shadcn.png",
-    content: "Morning team! Here's the plan for today.",
-    createdAt: new Date("2026-01-29T08:42:00Z"),
-  },
-  {
-    id: "m-1",
-    author: "Facoleur",
-    authorAvatarUrl: "https://github.com/shadcn.png",
-    content: "Morning team! Here's the plan for today.",
-    createdAt: new Date("2026-01-29T08:42:00Z"),
-  },
   {
     id: "m-1",
     author: "Facoleur",
@@ -69,21 +48,21 @@ export const mockMessages: Message[] = [
     createdAt: new Date("2026-01-29T08:44:21Z"),
   },
   {
-    id: "m-5",
+    id: "m-6",
     author: "Jun",
     authorAvatarUrl: "https://github.com/gaearon.png",
     content: "I'm in. Let's cover sidebar states and avatars.",
     createdAt: new Date("2026-01-29T08:45:05Z"),
   },
   {
-    id: "m-6",
+    id: "m-7",
     author: "Facoleur",
     authorAvatarUrl: "https://github.com/shadcn.png",
     content: "Perfect. I'll open a checklist thread.",
     createdAt: new Date("2026-01-29T08:46:18Z"),
   },
   {
-    id: "m-7",
+    id: "m-8",
     author: "Ari",
     authorAvatarUrl: "https://github.com/vercel.png",
     content: "Added UI mock notes to the drive.",
@@ -93,100 +72,12 @@ export const mockMessages: Message[] = [
 
 export const mockServers: ServerWithCount[] = [
   {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
-  },
-  {
-    serverId: "server-2",
-    serverName: "Design Ops",
-    onlineCount: 13,
-    membersCount: 100,
-    description: "This is a description of the server",
-    logoUrl: "https://github.com/tailwindlabs.png",
+    serverId: "server-1",
+    serverName: "Concord Labs",
+    onlineCount: 3,
+    membersCount: 4,
+    description: "The main development server",
+    logoUrl: "https://github.com/shadcn.png",
   },
   {
     serverId: "server-2",
@@ -200,15 +91,15 @@ export const mockServers: ServerWithCount[] = [
     serverId: "server-3",
     serverName: "Frontend Guild",
     onlineCount: 7,
-    description: "This is a description of the server",
     membersCount: 100,
+    description: "This is a description of the server",
   },
   {
     serverId: "server-4",
     serverName: "Night Owls",
     onlineCount: 3,
-    description: "This is a description of the server",
     membersCount: 100,
+    description: "This is a description of the server",
   },
 ];
 
@@ -240,7 +131,7 @@ export const mockServerMembers: ServerMember[] = [
 ];
 
 export const mockServer: ServerWithChannels & ServerWithMembers = {
-  serverId: "alpha-1",
+  serverId: "server-1",
   serverName: "Concord Labs",
   voiceChannels: [
     {
@@ -327,69 +218,6 @@ export const mockFriends: Friend[] = [
     status: "offline",
   },
   {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
-    id: "1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "http://pen.io/suspendisse/potenti/cras.jpg",
-    status: "offline",
-  },
-  {
     id: "2",
     displayName: "Feodor",
     username: "fmcclancy1",
@@ -418,7 +246,7 @@ export const mockFriends: Friend[] = [
     status: "online",
   },
   {
-    id: "150",
+    id: "6",
     displayName: "Desiri",
     username: "dpordall45",
     avatarUrl:
@@ -437,75 +265,23 @@ export const mockFriendProfile: FriendProfile = {
 
 export const mockVoiceParticipants: VoiceParticipant[] = [
   {
-    username: "facoleur!",
+    username: "Facoleur",
     avatarUrl: "https://github.com/shadcn.png",
     isSpeaking: true,
   },
   {
-    username: "facoleur!",
-    avatarUrl: "https://github.com/shadcn.png",
-    isSpeaking: true,
+    username: "Ari",
+    avatarUrl: "https://github.com/vercel.png",
+    isSpeaking: false,
   },
-
   {
-    username: "facoleur!",
-    avatarUrl: "https://github.com/shadcn.png",
-    isSpeaking: true,
-  },
-
-  {
-    username: "facoleur!",
-    avatarUrl: "https://github.com/shadcn.png",
-    isSpeaking: true,
-  },
-
-  {
-    username: "facoleur!",
-    avatarUrl: "https://github.com/shadcn.png",
-    isSpeaking: true,
-  },
-
-  {
-    username: "facoleur!",
-    avatarUrl: "https://github.com/shadcn.png",
-    isSpeaking: true,
+    username: "Milo",
+    avatarUrl: "https://github.com/tailwindlabs.png",
+    isSpeaking: false,
   },
 ];
 
 export const mockDms: DirectMessage[] = [
-  {
-    id: "dm-1",
-    recipientId: 1,
-    recipientDisplayName: "Marline",
-    recipientUsername: "mjacmard0",
-    recipientAvatarUrl: "https://github.com/vercel.png",
-    recipientStatus: "online",
-    lastMessagePreview: "Hey! How's the project going?",
-    lastMessageAt: new Date("2026-01-30T14:30:00Z"),
-    unreadCount: 2,
-  },
-  {
-    id: "dm-1",
-    recipientId: 1,
-    recipientDisplayName: "Marline",
-    recipientUsername: "mjacmard0",
-    recipientAvatarUrl: "https://github.com/vercel.png",
-    recipientStatus: "online",
-    lastMessagePreview: "Hey! How's the project going?",
-    lastMessageAt: new Date("2026-01-30T14:30:00Z"),
-    unreadCount: 2,
-  },
-  {
-    id: "dm-1",
-    recipientId: 1,
-    recipientDisplayName: "Marline",
-    recipientUsername: "mjacmard0",
-    recipientAvatarUrl: "https://github.com/vercel.png",
-    recipientStatus: "online",
-    lastMessagePreview: "Hey! How's the project going?",
-    lastMessageAt: new Date("2026-01-30T14:30:00Z"),
-    unreadCount: 2,
-  },
   {
     id: "dm-1",
     recipientId: 1,
@@ -546,54 +322,6 @@ export const mockDms: DirectMessage[] = [
     recipientStatus: "online",
   },
   {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
-    id: "dm-4",
-    recipientId: 4,
-    recipientDisplayName: "Angela",
-    recipientUsername: "ajankin3",
-    recipientAvatarUrl: "https://github.com/shadcn.png",
-    recipientStatus: "online",
-  },
-  {
     id: "dm-5",
     recipientId: 5,
     recipientDisplayName: "Malva",
@@ -606,38 +334,6 @@ export const mockDms: DirectMessage[] = [
 ];
 
 export const mockPendingRequests: PendingRequest[] = [
-  {
-    id: "pending-request-1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "https://github.com/vercel.png",
-    status: "online",
-    direction: "received",
-  },
-  {
-    id: "pending-request-1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "https://github.com/vercel.png",
-    status: "online",
-    direction: "received",
-  },
-  {
-    id: "pending-request-1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "https://github.com/vercel.png",
-    status: "online",
-    direction: "received",
-  },
-  {
-    id: "pending-request-1",
-    displayName: "Marline",
-    username: "mjacmard0",
-    avatarUrl: "https://github.com/vercel.png",
-    status: "online",
-    direction: "received",
-  },
   {
     id: "pending-request-1",
     displayName: "Marline",

@@ -3,22 +3,20 @@
 import { useSocketContext } from "@/lib/socket-context";
 import { messageQueries } from "@/services/queries/messages";
 import { queryKeys } from "@/services/query-keys";
-import { Message } from "@/types/messages";
+import { Message, UseMessagesHookReturn } from "@/types/messages";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 
-export function useChannelMessages(channelId: string) {
+export function useChannelMessages(channelId: string): UseMessagesHookReturn {
   const queryClient = useQueryClient();
   const socket = useSocketContext();
   const queryKey = queryKeys.messages.all(channelId);
 
-  // Fetch all messages
   const query = useQuery({
     queryKey,
-    queryFn: () => messageQueries.list(channelId),
+    queryFn: () => messageQueries.byChannel(channelId),
   });
 
-  // Socket → push new messages into cache
   useEffect(() => {
     const room = `channel:${channelId}`;
     socket.send("join_room", { room });
@@ -43,6 +41,8 @@ export function useChannelMessages(channelId: string) {
   const sendMessage = (content: string) => {
     socket.send("message:send", { channelId, content });
   };
+
+  console.log("isConnected", socket.connected);
 
   return {
     messages: query.data ?? [],
