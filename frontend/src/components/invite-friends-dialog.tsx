@@ -1,6 +1,5 @@
 "use client";
 
-import { mockFriends } from "@/app/mockdata";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -11,32 +10,32 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import useFriends from "@/hooks/friends/use-friends";
 import { useDebounce } from "@/hooks/use-debounce";
 import { getusernameInitials } from "@/lib/utils";
 import { Friend } from "@/types/friend";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTranslations } from "next-intl";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-
-import { useCallback } from "react";
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
 
 export const InviteFriendDialog = () => {
   const t = useTranslations("friend");
   const parentRef = useRef<HTMLDivElement | null>(null);
+  const { data: friends = [] } = useFriends();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 50);
 
   const filteredFriends = useMemo(() => {
-    if (!debouncedQuery) return mockFriends;
+    if (!debouncedQuery) return friends;
     const q = debouncedQuery.toLowerCase();
-    return mockFriends.filter(
+    return friends.filter(
       (f) =>
         f.displayName.toLowerCase().includes(q) ||
         f.username.toLowerCase().includes(q),
     );
-  }, [debouncedQuery]);
+  }, [debouncedQuery, friends]);
 
   const handleInvite = useCallback((friend: Friend) => {
     // Handle invite logic here

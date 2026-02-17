@@ -1,4 +1,3 @@
-import { mockSettings } from "@/app/mockdata";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -7,6 +6,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import useSettings from "@/hooks/settings/use-settings";
 import { SettingRow, SettingSection } from "@/types/settings";
 import { useState } from "react";
 
@@ -127,6 +127,7 @@ function SettingSectionView({
 }
 
 function UserSettings() {
+  const { data: settings } = useSettings();
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editValue, setEditValue] = useState("");
 
@@ -144,9 +145,11 @@ function UserSettings() {
     setEditingId(null);
   }
 
+  if (!settings) return null;
+
   return (
     <SettingSectionView
-      section={mockSettings}
+      section={settings}
       editingId={editingId}
       editValue={editValue}
       onEdit={handleEdit}

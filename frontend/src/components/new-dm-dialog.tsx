@@ -1,6 +1,5 @@
 "use client";
 
-import { mockFriends } from "@/app/mockdata";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Dialog,
@@ -10,6 +9,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
+import useFriends from "@/hooks/friends/use-friends";
 import { useDebounce } from "@/hooks/use-debounce";
 import { getusernameInitials } from "@/lib/utils";
 import { Friend } from "@/types/friend";
@@ -26,20 +26,21 @@ export const NewDmDialog = ({ children }: NewDmDialogProps) => {
   const t = useTranslations("me");
   const router = useRouter();
   const parentRef = useRef<HTMLDivElement | null>(null);
+  const { data: friends = [] } = useFriends();
 
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const debouncedQuery = useDebounce(query, 50);
 
   const filteredFriends = useMemo(() => {
-    if (!debouncedQuery) return mockFriends;
+    if (!debouncedQuery) return friends;
     const q = debouncedQuery.toLowerCase();
-    return mockFriends.filter(
+    return friends.filter(
       (f) =>
         f.displayName.toLowerCase().includes(q) ||
         f.username.toLowerCase().includes(q),
     );
-  }, [debouncedQuery]);
+  }, [debouncedQuery, friends]);
 
   const handleStartDm = useCallback(
     (friend: Friend) => {

@@ -1,18 +1,16 @@
-import { mockServer } from "@/app/mockdata";
-import { redirect } from "next/navigation";
+"use client";
 
-type Props = {
-  params: Promise<{ serverId: string }>;
-};
+import useServerChannels from "@/hooks/servers/use-server-channels";
+import { redirect, useParams } from "next/navigation";
 
-export default async function ServerPage({ params }: Props) {
-  const { serverId } = await params;
+export default function ServerPage() {
+  const params = useParams();
+  const serverId = params.serverId as string;
+  const { textChannels, isLoading } = useServerChannels(serverId);
 
-  // In real app: fetch server data by serverId
-  // const server = await getServer(serverId);
-  const server = mockServer;
+  if (isLoading) return null;
 
-  const defaultChannel = server.textChannels[0];
+  const defaultChannel = textChannels[0];
 
   if (!defaultChannel) {
     redirect("/");

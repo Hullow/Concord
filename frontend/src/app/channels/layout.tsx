@@ -1,10 +1,10 @@
 "use client";
 
 import "@/app/globals.css";
-import { mockSetup } from "@/app/mockdata";
 import { ServerRail } from "@/components/server-rail";
 import { UserControlPanel } from "@/components/user-control-panel";
 import useServers from "@/hooks/servers/use-servers";
+import useSetup from "@/hooks/setup/use-setup";
 
 type Props = {
   children: React.ReactNode;
@@ -13,8 +13,7 @@ type Props = {
 
 export default function ChannelsLayout({ children, sidebar }: Props) {
   const { data: servers } = useServers();
-
-  console.log(servers);
+  const { data: setup } = useSetup();
 
   return (
     <div className="flex h-full w-full">
@@ -27,7 +26,7 @@ export default function ChannelsLayout({ children, sidebar }: Props) {
         </div>
 
         <div className="shrink-0">
-          <UserControlPanel setup={mockSetup} />
+          {setup && <UserControlPanel setup={setup} />}
         </div>
       </div>
 

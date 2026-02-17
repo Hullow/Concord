@@ -16,7 +16,7 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
 
     const shouldMerge =
       last &&
-      last.authorId === msg.authorId &&
+      last.authorName === msg.author &&
       msgTime - lastMsgTime < MERGE_WINDOW_MS;
 
     if (shouldMerge) {
@@ -24,9 +24,8 @@ export function groupMessages(messages: Message[]): MessageGroup[] {
     } else {
       groups.push({
         id: msg.id,
-        authorId: msg.authorId,
-        authorName: msg.author?.username ?? msg.authorId,
-        authorAvatar: msg.author?.avatar,
+        authorName: msg.author,
+        authorAvatar: msg.authorAvatarUrl,
         messages: [msg],
       });
     }

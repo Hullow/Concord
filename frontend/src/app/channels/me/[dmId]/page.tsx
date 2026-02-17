@@ -14,7 +14,7 @@ export default function Page() {
       <div className="flex w-full flex-1">
         <Chat
           channelName={"dm with " + dmId}
-          roomId={`dm:${dmId}`}
+          roomId={dmId}
           useMessages={useDirectMessages}
         />
       </div>

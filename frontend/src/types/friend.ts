@@ -16,6 +16,6 @@ export type FriendProfile = {
   status: UserStatus;
 };
 
-export type PendingRequest = Friend & {
+export type FriendRequest = Friend & {
   direction: "sent" | "received";
 };

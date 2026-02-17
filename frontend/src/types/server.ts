@@ -1,7 +1,7 @@
 import { UserStatus } from "@/types/user";
 
 export type BaseServer = {
-  serverId: string;
+  id: string;
   serverName: string;
   logoUrl?: string;
   description?: string;

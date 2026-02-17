@@ -1,38 +1,38 @@
 "use client";
 
-import { mockPendingRequests } from "@/app/mockdata";
 import { FriendListItem, SearchInput, TabBar } from "@/components/friend-list";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/typography";
+import usePendingRequests from "@/hooks/friends/use-pending-requests";
 import { matchesSearch } from "@/lib/match-search";
-import { PendingRequest } from "@/types/friend";
+import { FriendRequest } from "@/types/friend";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 const TABS = ["received", "sent"] as const;
 type TabId = (typeof TABS)[number];
 
-const tabFilters: Record<TabId, (request: PendingRequest) => boolean> = {
+const tabFilters: Record<TabId, (request: FriendRequest) => boolean> = {
   received: (request) => request.direction === "received",
   sent: (request) => request.direction === "sent",
 };
 
-export default function PendingRequestsPage() {
+export default function FriendRequestsPage() {
   const t = useTranslations("friend");
 
   const [activeTab, setActiveTab] = useState<TabId>("received");
   const [search, setSearch] = useState("");
 
-  const pendingRequests: PendingRequest[] = mockPendingRequests;
+  const { data: friendRequests = [] } = usePendingRequests();
 
-  const filteredPendingRequests = useMemo(() => {
+  const filteredFriendRequests = useMemo(() => {
     const filterFn = tabFilters[activeTab];
-    return pendingRequests.filter(
-      (pendingRequest) =>
-        filterFn(pendingRequest) &&
-        matchesSearch<PendingRequest>(pendingRequest, search),
+    return friendRequests.filter(
+      (friendRequest) =>
+        filterFn(friendRequest) &&
+        matchesSearch<FriendRequest>(friendRequest, search),
     );
-  }, [pendingRequests, search, activeTab]);
+  }, [friendRequests, search, activeTab]);
 
   return (
     <div className="w-full">
@@ -52,10 +52,10 @@ export default function PendingRequestsPage() {
           placeholder={t("searchPlaceholder")}
         />
         <Label.Sm>
-          {t("count", { count: filteredPendingRequests.length })}
+          {t("count", { count: filteredFriendRequests.length })}
         </Label.Sm>
         <div className="flex-1 overflow-y-auto">
-          {filteredPendingRequests.map((pendingRequest) => (
+          {filteredFriendRequests.map((pendingRequest) => (
             <FriendListItem
               key={pendingRequest.id}
               friend={pendingRequest}

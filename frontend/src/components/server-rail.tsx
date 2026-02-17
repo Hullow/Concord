@@ -24,9 +24,9 @@ export const ServerRail = ({ servers }: { servers: BaseServer[] }) => {
 
         <div className="flex flex-col gap-1">
           {servers.map((server) => (
-            <Link href={`/channels/${server.serverId}`} key={server.serverId}>
+            <Link href={`/channels/${server.id}`} key={server.id}>
               <RailItem
-                key={server.serverId}
+                key={server.id}
                 tooltipContent={server.serverName}
               >
                 <Avatar>
