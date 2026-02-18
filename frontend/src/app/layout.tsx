@@ -1,4 +1,6 @@
 import "@/app/globals.css";
+import ClientProviders from "@/components/client-providers";
+import { SocketProvider } from "@/lib/socket-context";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { Inter } from "next/font/google";
@@ -19,11 +21,15 @@ export default async function RootLayout({
 }>) {
   return (
     <html lang={locale} className={inter.variable}>
-      <NextIntlClientProvider>
-        <body className={`${inter.variable} mx-auto w-full antialiased`}>
-          <div className="flex h-screen overflow-hidden">{children}</div>
-        </body>
-      </NextIntlClientProvider>
+      <ClientProviders>
+        <NextIntlClientProvider>
+        <SocketProvider>
+          <body className={`${inter.variable} mx-auto w-full antialiased`}>
+            <div className="flex h-screen overflow-hidden">{children}</div>
+          </body>
+        </SocketProvider>
+        </NextIntlClientProvider>
+      </ClientProviders>
     </html>
   );
 }

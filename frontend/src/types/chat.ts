@@ -1,14 +1,9 @@
-export type Message = {
-  id: string;
-  author: string;
-  authorAvatarUrl: string;
-  createdAt: Date;
-  content: string;
-};
+import type { Message } from "@/types/messages";
 
 export type MessageGroup = {
   id: string;
-  author: string;
-  authorAvatarUrl: string;
+  authorId: string;
+  authorName: string;
+  authorAvatar?: string;
   messages: Message[];
 };

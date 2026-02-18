@@ -1,17 +1,22 @@
-import { mockMessages } from "@/app/mockdata";
+"use client";
+
 import { Chat } from "@/components/chat/chat";
+import { useDirectMessages } from "@/hooks/messages/use-direct-messages";
+import { useParams } from "next/navigation";
 
-export default async function Page({
-  params,
-}: PageProps<"/channels/me/[dmId]">) {
-  const { dmId } = await params;
+export default function Page() {
+  const params = useParams();
 
-  const messages = mockMessages;
+  const dmId = params.dmId as string;
 
   return (
     <div className="flex w-full flex-1">
       <div className="flex w-full flex-1">
-        <Chat messages={messages} channelName={"dm with " + dmId} />
+        <Chat
+          channelName={"dm with " + dmId}
+          roomId={`dm:${dmId}`}
+          useMessages={useDirectMessages}
+        />
       </div>
     </div>
   );

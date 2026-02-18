@@ -1,15 +1,15 @@
-// app/channels/[serverId]/[textChannelId]/page.tsx
-import { mockMessages, mockServer } from "@/app/mockdata";
+"use client";
+
+import { mockServer } from "@/app/mockdata";
 import { Chat } from "@/components/chat/chat";
 import { ServerMemberList } from "@/components/server-member-list";
-import { notFound } from "next/navigation";
+import { useChannelMessages } from "@/hooks/messages/use-channel-messages";
+import { notFound, useParams } from "next/navigation";
 
-type Props = {
-  params: Promise<{ serverId: string; textChannelId: string }>;
-};
+export default function ChannelPage() {
+  const params = useParams();
 
-export default async function ChannelPage({ params }: Props) {
-  const { serverId, textChannelId } = await params;
+  const textChannelId = params.textChannelId as string;
 
   // In real app: fetch server and channel data
   // const server = await getServer(serverId);
@@ -24,7 +24,11 @@ export default async function ChannelPage({ params }: Props) {
   return (
     <div className="flex w-full flex-1">
       <div className="flex w-full flex-1">
-        <Chat messages={mockMessages} channelName={channel.name} />
+        <Chat
+          channelName={channel.name}
+          roomId={`channel:${textChannelId}`}
+          useMessages={useChannelMessages}
+        />
       </div>
 
       <div className="w-60">

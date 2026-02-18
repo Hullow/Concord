@@ -1,22 +1,27 @@
+"use client";
+
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";
-import type { Message } from "@/types/chat";
+import { UseMessagesReturn } from "@/types/messages";
 import { IconHash } from "@tabler/icons-react";
 
 type ChatProps = {
-  messages: Message[];
   channelName: string;
+  roomId: string;
+  useMessages: (roomId: string) => UseMessagesReturn;
 };
 
-const Chat = ({ messages, channelName }: ChatProps) => {
+const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
+  const { messages, sendMessage } = useMessages(roomId);
+
   return (
     <div className="flex w-full flex-col">
       <ChatHeader channelName={channelName} />
       <div className="h-full overflow-y-auto">
         <MessageList messages={messages} />
       </div>
-      <MessageComposer channelName={channelName} />
+      <MessageComposer channelName={channelName} onSend={sendMessage} />
     </div>
   );
 };

@@ -1,16 +1,25 @@
 "use client";
 
 import "@/app/globals.css";
-import { NextIntlClientProvider } from "next-intl";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 export default function ClientProviders({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        staleTime: 1000 * 60 * 5,
+        gcTime: 1000 * 60 * 30,
+        refetchOnWindowFocus: true,
+        retry: 2,
+      },
+    },
+  });
+
   return (
-    <NextIntlClientProvider locale="en" onError={() => {}}>
-      {children}
-    </NextIntlClientProvider>
+    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
   );
 }
