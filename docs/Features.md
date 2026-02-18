@@ -1,0 +1,88 @@
+
+# Minimum features
+
+## Identity
+- User profile: avatar, username, bio
+- Change password
+- Change email
+- status (online/offline)
+
+## Servers
+- Create server
+- Join server
+- Leave server
+- Roles: admin, user
+- admins remove users
+- admins add/remove admins
+
+## Friendship
+- Add friend
+- Direct messages between friends
+
+## Text channels
+- Send message
+
+## Voice channels
+- Join
+- Talk
+- Leave
+- Audio activity detection
+- sound notif when someone (incl ourselves) joining or leaving
+
+## Direct messages
+- Send
+<!--- Reply
+ - Reactions
+- invite to server
+- access user profile
+- chat history
+- typing indicators
+- read receipt -->
+
+---
+
+
+## Explicitly not shipped
+- Notifications
+- Search
+- File uploads
+- Screen sharing (?)
+- Bots (?)
+- Roles beyond admin and user
+
+### First end-to-end user flow
+Signup → join server → join voice channel → add friend.
+
+### Real time guarantees
+- Join and leave events propagated to all clients under 500 ms
+- Voice latency acceptable for conversation under one second
+- Presence state consistent across all connected clients
+- No manual refresh required to recover state
+
+### Accepted technical shortcuts
+- No scaling strategy
+- Web only
+- No desktop client
+- No mobile client
+
+
+## Modules 
+
+**- Web framework: 2 (4)**
+**- Real time features: 2**
+**- Interacting users: 2**
+**- ORM: 1**
+- **PWA: optional (1)**
+- **Design system: optional (1)**
+**- Multiple languages: 1**
+**- User management and auth: 2**
+- **OAuth (google, github etc login): optional (1)**
+**- Organization model: 2**
+- Content moderation: optional (1)
+- Advanced chat: optional (1)
+- Monitoring: optional (2)
+**- Advanced analytics: 2**
+- **Data export: optional (1)**
+- GDPR: optional (1)
+
+Total: 18

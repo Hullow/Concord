@@ -5,46 +5,52 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip";
-import { IconArrowRight, IconPlus } from "@tabler/icons-react";
+import { ServerWithCount } from "@/types/server";
+import { IconArrowRight, IconPlus, IconUser } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-type ServerRailItem = {
-  serverId: string;
-  logoUrl?: string;
-  serverName: string;
-  onlineCount: number;
-};
-
-export const ServerRail = ({ servers }: { servers: ServerRailItem[] }) => {
+export const ServerRail = ({ servers }: { servers: ServerWithCount[] }) => {
   const t = useTranslations("server");
 
   return (
-    <div>
-      <RailItem tooltipContent={t("joinServer")}>
-        <IconArrowRight />
-      </RailItem>
+    <div className="flex h-full flex-col">
+      <div className="flex-1 overflow-y-auto">
+        <Link href={`/channels/me`}>
+          <RailItem tooltipContent={t("me")}>
+            <IconUser />
+          </RailItem>
+        </Link>
 
-      <CreateServerDialog>
-        <RailItem tooltipContent={t("createServer")}>
-          <IconPlus />
-        </RailItem>
-      </CreateServerDialog>
+        <div className="flex flex-col gap-1">
+          {servers.map((server) => (
+            <Link href={`/channels/${server.serverId}`} key={server.serverId}>
+              <RailItem
+                key={server.serverId}
+                tooltipContent={server.serverName}
+              >
+                <Avatar>
+                  <AvatarImage
+                    className="rounded-none"
+                    src={server.logoUrl}
+                    alt={server.serverName}
+                  />
+                </Avatar>
+              </RailItem>
+            </Link>
+          ))}
+        </div>
+        <Link href={`/discover`}>
+          <RailItem tooltipContent={t("joinServer")}>
+            <IconArrowRight />
+          </RailItem>
+        </Link>
 
-      <div className="flex flex-col gap-1">
-        {servers.map((server) => (
-          <Link href={`/channels/${server.serverId}`} key={server.serverId}>
-            <RailItem key={server.serverId} tooltipContent={server.serverName}>
-              <Avatar>
-                <AvatarImage
-                  className="rounded-none"
-                  src={server.logoUrl}
-                  alt={server.serverName}
-                />
-              </Avatar>
-            </RailItem>
-          </Link>
-        ))}
+        <CreateServerDialog>
+          <RailItem tooltipContent={t("createServer")}>
+            <IconPlus />
+          </RailItem>
+        </CreateServerDialog>
       </div>
     </div>
   );
