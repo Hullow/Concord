@@ -46,7 +46,7 @@ export default function FriendsPage() {
   return (
     <div className="flex w-full flex-1 flex-col">
       <div className="flex flex-row items-center gap-1">
-        <Label.Sm>{t("title")}</Label.Sm>
+        <Label.Sm>{t("title")}</Label.Sm>  
         <TabBar
           tabs={TABS.map((tab) => ({ id: tab, label: t(tab) }))}
           activeTab={activeTab}

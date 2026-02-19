@@ -45,7 +45,7 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
             <Label.Sm>@{props.friend.username}</Label.Sm>
           </div>
           {props.friend.bio && <Body.Sm>{props.friend.bio}</Body.Sm>}
-          <Button>{t("startDM")}</Button>
+          <Button>{t("startDm")}</Button>
         </div>
       </DialogContent>
     </Dialog>

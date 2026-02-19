@@ -20,7 +20,7 @@ type LeaveServerDialogProps = {
 };
 
 export const DeleteServerDialog = (props: LeaveServerDialogProps) => {
-  const t = useTranslations("leaveServer");
+  const t = useTranslations("server");
 
   const [isConfirmed, setIsConfirmed] = useState(false);
 
