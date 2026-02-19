@@ -1,6 +1,6 @@
 import { Server } from "socket.io";
 
-const JSON_SERVER_URL = "http://localhost:3001";
+const JSON_SERVER_URL = process.env.JSON_SERVER_URL ?? "http://localhost:3001";
 
 const io = new Server(3002, {
   cors: { origin: "*" },

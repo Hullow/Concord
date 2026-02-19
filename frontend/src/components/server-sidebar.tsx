@@ -7,7 +7,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Label } from "@/components/ui/typography";
 import { VoiceChannelsList } from "@/components/voice-channel-list";
-import { Server } from "@/types/server";
+import { ServerWithChannels } from "@/types/server";
 import { IconChevronRight, IconSettings } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 
@@ -50,7 +50,7 @@ const ChannelSection = ({ title, children }: ChannelSectionProps) => (
 );
 
 type ServerSidebarProps = {
-  server: Server;
+  server: ServerWithChannels;
 };
 
 export const ServerSidebar = ({ server }: ServerSidebarProps) => {

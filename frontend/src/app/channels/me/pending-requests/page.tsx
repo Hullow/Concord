@@ -18,7 +18,7 @@ const tabFilters: Record<TabId, (request: FriendRequest) => boolean> = {
 };
 
 export default function FriendRequestsPage() {
-  const t = useTranslations("friend");
+  const t = useTranslations("friend.request");
 
   const [activeTab, setActiveTab] = useState<TabId>("received");
   const [search, setSearch] = useState("");

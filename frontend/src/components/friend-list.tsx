@@ -109,7 +109,7 @@ export const FriendList = ({ searchBar, children, count }: FriendListProps) => {
   return (
     <div className="flex flex-1 flex-col">
       {searchBar}
-      <Label.Sm>{t("count", { count })}</Label.Sm>
+      <Label.Sm>{t("count", { count: count ?? 0 })}</Label.Sm>
       <div className="flex flex-col overflow-y-auto">{children}</div>
     </div>
   );

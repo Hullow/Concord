@@ -14,7 +14,7 @@ export default function ServerSidebarSlot() {
 
   console.log(server);
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading || !server) return <div>Loading...</div>;
 
   return <ServerSidebar server={{ ...server, textChannels, voiceChannels }} />;
 }

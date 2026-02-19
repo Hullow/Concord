@@ -168,9 +168,6 @@ Length: 1h30, grand max 2h
 
 ### Meeting plan
 - Ilia: present the frameworks decision
-<<<<<<< Updated upstream
-- Discussion: containerization + integration
-=======
 - Discussion: containerization + integration
 
 ### Meeting notes
@@ -189,4 +186,3 @@ Length: 1h30, grand max 2h
 - Containerization: Ilia suggests separating realtime services from the rest, HTTP, business logic, something like that
 - We discussed backend, integration and steps forward
 - **Next meeting: Sunday 22 Feb 11:00**
->>>>>>> Stashed changes

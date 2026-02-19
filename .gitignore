@@ -8,3 +8,4 @@ wiki/
 **/meeting-*
 **/.vscode
 **/.claude
+.env

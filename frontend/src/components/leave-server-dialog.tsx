@@ -16,7 +16,7 @@ type LeaveServerDialogProps = {
 };
 
 export const LeaveServerDialog = (props: LeaveServerDialogProps) => {
-  const t = useTranslations("leaveServer");
+  const t = useTranslations("server");
 
   return (
     <Dialog>

@@ -16,7 +16,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <ClientProviders>
-        <NextIntlClientProvider onError={() => {}} locale="en">
+        <NextIntlClientProvider>
           <SocketProvider>
             <body className={`${inter.variable} mx-auto w-full antialiased`}>
               <div className="flex h-screen overflow-hidden">{children}</div>
