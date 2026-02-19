@@ -3,13 +3,13 @@
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";
-import { UseMessagesReturn } from "@/types/messages";
+import { UseMessagesHookReturn } from "@/types/messages";
 import { IconHash } from "@tabler/icons-react";
 
 type ChatProps = {
   channelName: string;
   roomId: string;
-  useMessages: (roomId: string) => UseMessagesReturn;
+  useMessages: (roomId: string) => UseMessagesHookReturn;
 };
 
 const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {

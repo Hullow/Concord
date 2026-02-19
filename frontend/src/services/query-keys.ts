@@ -8,6 +8,7 @@ export const queryKeys = {
     all: () => ["servers"] as const,
     detail: (id: string) => ["servers", id] as const,
     channels: (id: string) => ["servers", id, "channels"] as const,
+    members: (id: string) => ["servers", id, "members"] as const,
   },
   dms: {
     all: () => ["dms"] as const,
@@ -16,6 +17,18 @@ export const queryKeys = {
   friends: {
     all: () => ["friends"] as const,
     pending: () => ["friends", "pending"] as const,
+  },
+  channels: {
+    byServer: (serverId: string) => ["channels", serverId] as const,
+  },
+  members: {
+    all: () => ["members"] as const,
+  },
+  setup: {
+    all: () => ["setup"] as const,
+  },
+  settings: {
+    all: () => ["settings"] as const,
   },
   user: {
     me: () => ["user", "me"] as const,

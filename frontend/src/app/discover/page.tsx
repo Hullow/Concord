@@ -1,17 +1,16 @@
 "use client";
 
-import { mockServers } from "@/app/mockdata";
 import { SearchInput } from "@/components/friend-list";
 import { ServerCard } from "@/components/server-card";
 import { Label } from "@/components/ui/typography";
-import { ServerWithCount } from "@/types/server";
+import useDiscoverServers from "@/hooks/servers/use-discover-servers";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
 export default function DiscoverPage() {
   const t = useTranslations("discover");
 
-  const servers: ServerWithCount[] = mockServers;
+  const { data: servers = [] } = useDiscoverServers();
 
   const [search, setSearch] = useState("");
 
@@ -34,7 +33,7 @@ export default function DiscoverPage() {
 
       <div className="grid grid-cols-4 gap-4">
         {filteredServers.map((server) => (
-          <ServerCard key={server.serverId} server={server} />
+          <ServerCard key={server.id} server={server} />
         ))}
       </div>
     </div>

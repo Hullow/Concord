@@ -7,7 +7,7 @@ export function cn(...inputs: ClassValue[]) {
 
 export function getusernameInitials(username: string) {
   return username
-    .split(" ")
+    ?.split(" ")
     .map((name) => name[0])
     .join("");
 }

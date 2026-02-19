@@ -1,29 +1,52 @@
-// Mock socket server for testing
-
-import logger from "@/lib/logger";
 import { Server } from "socket.io";
 
-const io = new Server(3001, {
+const JSON_SERVER_URL = "http://localhost:3001";
+
+const io = new Server(3002, {
   cors: { origin: "*" },
 });
 
-const rooms = new Map(); // roomId -> Set<socket.id>
-
 io.on("connection", (socket) => {
-  socket.on("room:join", ({ roomId }) => {
-    socket.join(roomId);
+  console.log("socket connected:", socket.id);
+
+  socket.on("join_room", ({ room }) => {
+    socket.join(room);
+    console.log(`${socket.id} joined ${room}`);
   });
 
-  socket.on("message:send", ({ roomId, text }) => {
-    logger.info("server: message:send: " + roomId + " " + text);
-    io.to(roomId).emit("message:new", {
-      userId: socket.id,
-      text,
-      timestamp: Date.now(),
-    });
+  socket.on("leave_room", ({ room }) => {
+    socket.leave(room);
+    console.log(`${socket.id} left ${room}`);
   });
 
-  socket.on("room:leave", ({ roomId }) => {
-    socket.leave(roomId);
+  socket.on("message:send", async (payload) => {
+    const message = {
+      ...payload,
+      createdAt: new Date().toISOString(),
+    };
+
+    try {
+      const res = await fetch(`${JSON_SERVER_URL}/messages`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(message),
+      });
+      const saved = await res.json();
+
+      const room = payload.channelId
+        ? `channel:${payload.channelId}`
+        : `dm:${payload.recipientId}`;
+
+      io.to(room).emit("message:new", saved);
+      console.log(`message persisted and broadcast to ${room}:`, saved.id);
+    } catch (err) {
+      console.error("failed to persist message:", err);
+    }
+  });
+
+  socket.on("disconnect", () => {
+    console.log("socket disconnected:", socket.id);
   });
 });
+
+console.log("Socket server running on port 3002");
