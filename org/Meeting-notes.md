@@ -168,4 +168,25 @@ Length: 1h30, grand max 2h
 
 ### Meeting plan
 - Ilia: present the frameworks decision
+<<<<<<< Updated upstream
 - Discussion: containerization + integration
+=======
+- Discussion: containerization + integration
+
+### Meeting notes
+- Effective time: 1h05min
+- Ilia: presented the frameworks decision (see file)
+- Discussion – containerization + integration: Ilia presented his vision, discussed with the others (Docker compose with many services, Devcontainers, ...). n.b.: Ilia doesn't want to split frontend and backend into different services; maybe the database
+- Discussion: individual to do's and the way forward
+- Next meeting set
+
+## Thu 18 Feb - coordination meeting
+- Resolve blockers around individual tasks, integration
+- Merge a branch together if possible
+
+### Meeting notes
+- Chika and Ilia continue their discussion on tech stack, microservices, Redis, and peerJS (webRTC)
+- Containerization: Ilia suggests separating realtime services from the rest, HTTP, business logic, something like that
+- We discussed backend, integration and steps forward
+- **Next meeting: Sunday 22 Feb 11:00**
+>>>>>>> Stashed changes
