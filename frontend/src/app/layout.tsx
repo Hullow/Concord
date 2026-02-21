@@ -1,5 +1,3 @@
-"use client";
-
 import "@/app/globals.css";
 import ClientProviders from "@/components/client-providers";
 import { SocketProvider } from "@/lib/socket-context";
