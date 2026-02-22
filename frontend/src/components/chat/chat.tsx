@@ -1,5 +1,6 @@
 "use client";
 
+import { ChannelHeader } from "@/components/channel-header";
 import { MessageComposer } from "@/components/chat/message-composer";
 import { MessageList } from "@/components/chat/message-list";
 import { Label } from "@/components/ui/typography";
@@ -16,8 +17,10 @@ const Chat = ({ channelName, roomId, useMessages }: ChatProps) => {
   const { messages, sendMessage } = useMessages(roomId);
 
   return (
-    <div className="flex w-full flex-col">
-      <ChatHeader channelName={channelName} />
+    <div className="flex w-full flex-col gap-1">
+      <ChannelHeader>
+        <ChatHeader channelName={channelName} />
+      </ChannelHeader>
       <div className="h-full overflow-y-auto">
         <MessageList messages={messages} />
       </div>
@@ -32,9 +35,9 @@ type ChatHeaderProps = {
 
 const ChatHeader = ({ channelName }: ChatHeaderProps) => {
   return (
-    <div className="flex items-center gap-2">
-      <IconHash size={20} />
-      <Label.Md>{channelName}</Label.Md>
+    <div className="text-base-900 flex items-center gap-1 font-medium">
+      <IconHash size={16} />
+      <Label.Sm>{channelName}</Label.Sm>
     </div>
   );
 };

@@ -1,6 +1,6 @@
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Label } from "@/components/ui/typography";
-import { getusernameInitials } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
 import type { VoiceParticipant } from "@/types/voice-panel";
 
 type VoiceChannelPanelProps = {
@@ -34,9 +34,7 @@ const VoiceParticipant = ({ participant }: VoiceParticipantProps) => {
     <div>
       <Avatar>
         <AvatarImage src={participant.avatarUrl} />
-        <AvatarFallback>
-          {getusernameInitials(participant.username)}
-        </AvatarFallback>
+        <AvatarFallback>{getInitials(participant.username)}</AvatarFallback>
       </Avatar>
       <Label.Md>{participant.username}</Label.Md>
     </div>

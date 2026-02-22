@@ -12,7 +12,7 @@ import {
 import { Input } from "@/components/ui/input";
 import useFriends from "@/hooks/friends/use-friends";
 import { useDebounce } from "@/hooks/use-debounce";
-import { getusernameInitials } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
 import { Friend } from "@/types/friend";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useTranslations } from "next-intl";
@@ -194,7 +194,7 @@ const FriendRow = ({ friend, onInvite, inviteLabel }: FriendRowProps) => (
   <div className="flex flex-row items-center gap-2">
     <Avatar>
       <AvatarImage src={friend.avatarUrl} alt={friend.displayName} />
-      <AvatarFallback>{getusernameInitials(friend.username)}</AvatarFallback>
+      <AvatarFallback>{getInitials(friend.username)}</AvatarFallback>
     </Avatar>
     <div className="flex w-full flex-col gap-[-10px] leading-none">
       <span className="text-sm">{friend.displayName}</span>

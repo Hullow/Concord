@@ -1,12 +1,12 @@
-"use client";
-
 import "@/app/globals.css";
 import ClientProviders from "@/components/client-providers";
 import { SocketProvider } from "@/lib/socket-context";
 import { NextIntlClientProvider } from "next-intl";
-import { Inter } from "next/font/google";
+import { Inter, Rubik } from "next/font/google";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
+
+const rubik = Rubik({ subsets: ["latin"], variable: "--font-sans" });
 
 export default function RootLayout({
   children,
@@ -14,16 +14,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <ClientProviders>
-        <NextIntlClientProvider>
-          <SocketProvider>
-            <body className={`${inter.variable} mx-auto w-full antialiased`}>
+    <html lang="en" className={rubik.variable} suppressHydrationWarning>
+      <body className={`${rubik.variable} mx-auto w-full antialiased bg-base-200`}>
+        <ClientProviders>
+          <NextIntlClientProvider>
+            <SocketProvider>
               <div className="flex h-screen overflow-hidden">{children}</div>
-            </body>
-          </SocketProvider>
-        </NextIntlClientProvider>
-      </ClientProviders>
+            </SocketProvider>
+          </NextIntlClientProvider>
+        </ClientProviders>
+      </body>
     </html>
   );
 }

@@ -39,11 +39,11 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
         type="file"
         accept="image/*"
         onChange={handleChange}
-        className="sr-only"
+        className="sr-only hover:cursor-pointer"
       />
 
       {preview ? (
-        <div className="group relative h-20 w-20">
+        <div className="group hover:bg-base-200 relative h-20 w-20">
           <Image
             src={preview}
             alt="Preview"
@@ -62,7 +62,7 @@ export const ImageDropzone = ({ onFileChange }: ImageDropzoneProps) => {
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="border-muted-foreground/25 flex h-20 w-20 cursor-pointer flex-col items-center justify-center border-[1.5px] border-dashed"
+          className="border-base-200 hover:bg-base-100 flex h-20 w-20 cursor-pointer flex-col items-center justify-center border-[1.5px] border-dashed"
         >
           <span className="text-muted-foreground text-xs">Upload</span>
         </button>

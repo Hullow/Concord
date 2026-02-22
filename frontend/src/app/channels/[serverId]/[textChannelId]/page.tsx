@@ -1,7 +1,6 @@
 "use client";
 
 import { Chat } from "@/components/chat/chat";
-import { ServerMemberList } from "@/components/server-member-list";
 import { useChannelMessages } from "@/hooks/messages/use-channel-messages";
 import useServerChannels from "@/hooks/servers/use-server-channels";
 import useServerMembers from "@/hooks/servers/use-server-members";
@@ -30,10 +29,6 @@ export default function ChannelPage() {
           roomId={textChannelId}
           useMessages={useChannelMessages}
         />
-      </div>
-
-      <div className="w-60">
-        <ServerMemberList members={members} />
       </div>
     </div>
   );

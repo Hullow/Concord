@@ -1,7 +1,9 @@
 "use client";
 
 import "@/app/globals.css";
+import { AccentProvider } from "@/components/accent-provider";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ThemeProvider } from "next-themes";
 
 export default function ClientProviders({
   children,
@@ -20,6 +22,10 @@ export default function ClientProviders({
   });
 
   return (
-    <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
+      <AccentProvider>
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      </AccentProvider>
+    </ThemeProvider>
   );
 }

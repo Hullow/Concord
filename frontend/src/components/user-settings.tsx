@@ -1,3 +1,5 @@
+import { SelectMode } from "@/components/select-mode";
+import { SelectTheme } from "@/components/select-theme";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -109,6 +111,9 @@ function SettingSectionView({
       <h2>{section.title}</h2>
 
       <div className="divide-y">
+        <SelectTheme />
+        <SelectMode />
+
         {section.rows.map((row) => (
           <SettingRowView
             key={row.id}

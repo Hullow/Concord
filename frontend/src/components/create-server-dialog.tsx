@@ -33,7 +33,8 @@ export const CreateServerDialog = ({
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <Input label={t("serverName")} />
+            <Label>{t("serverName")}</Label>
+            <Input />
           </div>
 
           <div className="flex flex-col gap-1">

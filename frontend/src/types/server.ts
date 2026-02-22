@@ -30,10 +30,15 @@ export type ServerWithMembers = BaseServer & {
 
 export type BaseChannel = {
   id: string;
+  serverId: string;
   name: string;
   users: ServerMember[];
 };
 
-export type VoiceChannel = BaseChannel & {};
+export type VoiceChannel = BaseChannel & {
+  type: "voice";
+};
 
-export type TextChannel = BaseChannel & {};
+export type TextChannel = BaseChannel & {
+  type: "text";
+};
