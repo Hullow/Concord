@@ -5,13 +5,12 @@ import { UserAddFriendInput, UsersGetInput, UserUpsertUserInput } from "../types
 
 export const userRepo = {
 
-
     async upsertUser(data: UserUpsertUserInput) {
         try {
             const user = await prisma.user.upsert({
                 where: { id: data.userId },
                 update: {},
-                create: { id: data.userId, username: data.name, email: data.email },
+                create: { id: data.userId, username: data.username, email: data.email },
                 include: {
                     friends: true,
                     friendof: true,

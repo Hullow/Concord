@@ -4,7 +4,7 @@ declare module "fastify" {
     interface FastifyRequest {
         user: { 
             id: string; 
-            name: string;
+            username: string;
             email: string;
         } | null;
         cookies: {

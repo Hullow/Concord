@@ -11,16 +11,10 @@ export async function authRoutes(app: FastifyInstance) {
 
         if (!req.user) 
             return { authenticated: false };
-        
-        const { id, name, email } = req.user;
-        const res = await userRepo.upsertUser({ userId: id, name: name, email: email });
-
-        if (!res.ok)
-            return { authenticated: false };
-        
+     
         return {
             authenticated: true,
-            user: res.data
+            user: req.user
         };        
     });
 
@@ -50,23 +44,33 @@ export async function authRoutes(app: FastifyInstance) {
         const res = await authService.exchangeCode("code", code);
         if (!res.ok) 
             return reply.code(401).send({ message: "Unauthorized" });
+
         if ('data' in res) {
-            const cookieOpts = {
-                httpOnly: true,
-                sameSite: "lax" as const,
-                secure: serverApp.server.config.NODE_ENV === "production",
-                path: "/",
+            const validToken = await authService.isValidToken(res.data.access_token);
+            if (validToken) {
+                await userRepo.upsertUser({ 
+                    userId: validToken.id, 
+                    username: validToken.username, 
+                    email: validToken.email 
+                });
+
+                const cookieOpts = {
+                    httpOnly: true,
+                    sameSite: "lax" as const,
+                    secure: serverApp.server.config.NODE_ENV === "production",
+                    path: "/",
+                }
+                return reply
+                    .setCookie("access_token", res.data.access_token, {
+                        ...cookieOpts,
+                        maxAge: res.data.expires_in,
+                    })
+                    .setCookie("refresh_token", res.data.refresh_token, {
+                        ...cookieOpts,
+                        maxAge: res.data.refresh_expires_in,
+                    })
+                    .redirect("/");
             }
-            return reply
-                .setCookie("access_token", res.data.access_token, {
-                    ...cookieOpts,
-                    maxAge: res.data.expires_in,
-                })
-                .setCookie("refresh_token", res.data.refresh_token, {
-                    ...cookieOpts,
-                    maxAge: res.data.refresh_expires_in,
-                })
-                .redirect("/");
         }
         return reply.code(500).send({ message: "Error" });
     });

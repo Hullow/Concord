@@ -18,7 +18,7 @@ export type UserAddFriendInput = {
 
 export type UserUpsertUserInput = {
     userId: string;
-    name: string;
+    username: string;
     email: string;
 }
 

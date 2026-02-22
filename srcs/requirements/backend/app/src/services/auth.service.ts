@@ -64,7 +64,7 @@ export const authService = {
             }
             return { 
                 id: payload.sub, 
-                name: payload.preferred_username,
+                username: payload.preferred_username,
                 email: String(payload.email || ""),
             };
         } catch (err) {
