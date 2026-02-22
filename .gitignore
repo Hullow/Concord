@@ -9,3 +9,12 @@ wiki/
 **/.vscode
 **/.claude
 .env
+
+**/node_modules/
+
+**/.env
+**/dist/
+**/build/
+*.log
+**/.next/
+# .env
