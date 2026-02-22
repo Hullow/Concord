@@ -1,6 +1,7 @@
 "use client";
 
 import { DmsList } from "@/components/dms-list";
+import { Sidebar } from "@/components/ui/sidebar";
 import { Label } from "@/components/ui/typography";
 import { DirectMessage } from "@/types/dm";
 import { IconHandLoveYou, IconMessage, IconUsers } from "@tabler/icons-react";
@@ -31,26 +32,27 @@ export const MeSidebar = ({ directMessages }: MeSidebarProps) => {
   return (
     <div className="flex flex-col gap-4">
       <div>
-        <div>
-          {linkItems.map((item) => (
-            <Link
-              href={item.href}
-              key={item.href}
-              className="flex items-center gap-2"
-            >
-              {item.icon}
-              <Label.Sm>{item.label}</Label.Sm>
-            </Link>
-          ))}
-          <NewDmDialog>
-            <button className="flex items-center gap-2">
-              <IconMessage size={16} />
-              <Label.Sm>{t("newDm")}</Label.Sm>
-            </button>
-          </NewDmDialog>
-        </div>
+        {linkItems.map((item) => (
+          <Link
+            href={item.href}
+            className="hover:bg-base-200 text-base-600 hover:text-base-900 flex h-8 items-center gap-2 px-2 py-1.5 duration-75 hover:duration-0"
+            key={item.href}
+          >
+            {item.icon}
+            <Label.Sm>{item.label}</Label.Sm>
+          </Link>
+        ))}
+        <NewDmDialog>
+          <div className="hover:bg-base-200 text-base-600 hover:text-base-900 flex h-8 items-center gap-2 px-2 py-1.5 duration-75 hover:duration-0">
+            <IconMessage size={16} />
+            <Label.Sm>{t("newDm")}</Label.Sm>
+          </div>
+        </NewDmDialog>
       </div>
-      <DmsList dms={directMessages} />
+
+      <Sidebar.Section title={t("directMessages")}>
+        <DmsList dms={directMessages} />
+      </Sidebar.Section>
     </div>
   );
 };

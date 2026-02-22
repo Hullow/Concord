@@ -16,7 +16,13 @@ function useServerChannels(serverId: string) {
     () =>
       (query.data ?? [])
         .filter((c) => c.type === "text")
-        .map((c) => ({ id: c.id, name: c.name, users: [] })),
+        .map((c) => ({
+          id: c.id,
+          serverId,
+          type: "text" as const,
+          name: c.name,
+          users: [],
+        })),
     [query.data],
   );
 
@@ -24,7 +30,13 @@ function useServerChannels(serverId: string) {
     () =>
       (query.data ?? [])
         .filter((c) => c.type === "voice")
-        .map((c) => ({ id: c.id, name: c.name, users: [] })),
+        .map((c) => ({
+          id: c.id,
+          serverId,
+          type: "voice" as const,
+          name: c.name,
+          users: [],
+        })),
     [query.data],
   );
 

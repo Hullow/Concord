@@ -22,7 +22,7 @@ type VoiceChannelItemProps = {
 };
 
 const VoiceChannelItem = ({ channel }: VoiceChannelItemProps) => (
-  <div className="flex flex-col">
+  <div className="hover:bg-base-200 text-base-600 hover:text-base-900 flex flex-col p-1 duration-75 hover:duration-0">
     <div className="flex items-center gap-2">
       <IconVolume size={16} />
       <Label.Md>{channel.name}</Label.Md>
@@ -35,16 +35,4 @@ const VoiceChannelItem = ({ channel }: VoiceChannelItemProps) => (
   </div>
 );
 
-type VoiceChannelsListProps = {
-  channels: VoiceChannel[];
-};
-
-const VoiceChannelsList = ({ channels }: VoiceChannelsListProps) => (
-  <div className="flex flex-col gap-2">
-    {channels.map((channel) => (
-      <VoiceChannelItem key={channel.id} channel={channel} />
-    ))}
-  </div>
-);
-
-export { VoiceChannelsList };
+export { VoiceChannelItem };

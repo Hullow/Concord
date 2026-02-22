@@ -1,18 +1,17 @@
 "use client";
 
 import { AddFriendDialog } from "@/components/add-friend-dialog";
+import { ChannelHeader } from "@/components/channel-header";
 import {
-  FriendActionDropdown,
+  FriendList,
   FriendListItem,
   SearchInput,
-  TabBar,
 } from "@/components/friend-list";
+import { FriendsHeader } from "@/components/friends-header";
 import { Button } from "@/components/ui/button";
-import { Label } from "@/components/ui/typography";
 import useFriends from "@/hooks/friends/use-friends";
 import { matchesSearch } from "@/lib/match-search";
 import { Friend } from "@/types/friend";
-import { IconDots, IconMessage } from "@tabler/icons-react";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 
@@ -44,26 +43,47 @@ export default function FriendsPage() {
   }, [friends, activeTab, search]);
 
   return (
-    <div className="flex w-full flex-1 flex-col">
-      <div className="flex flex-row items-center gap-1">
-        <Label.Sm>{t("title")}</Label.Sm>  
-        <TabBar
-          tabs={TABS.map((tab) => ({ id: tab, label: t(tab) }))}
+    <div className="flex w-full flex-1 flex-col gap-2">
+      <ChannelHeader>
+        <FriendsHeader
+          title={t("title")}
+          tabs={TABS}
           activeTab={activeTab}
           onTabChange={(tabId) => setActiveTab(tabId as TabId)}
+          getTabLabel={(tab) => t(tab)}
+          action={
+            <AddFriendDialog
+              trigger={<Button size={"xs"}>{t("addFriend")}</Button>}
+            />
+          }
         />
-        <AddFriendDialog
-          trigger={<Button size={"xs"}>{t("addFriend")}</Button>}
-        />
-      </div>
+      </ChannelHeader>
 
-      <div className="flex h-full flex-1 flex-col">
-        <SearchInput
+      <div className="flex h-full flex-1 flex-col gap-1">
+        <FriendList
+          searchBar={
+            <SearchInput
+              value={search}
+              onChange={setSearch}
+              placeholder={t("searchPlaceholder")}
+            />
+          }
+          count={filteredFriends.length}
+        >
+          {filteredFriends.map((friend) => (
+            <FriendListItem key={friend.id} friend={friend} />
+          ))}
+        </FriendList>
+        {/* <SearchInput
           value={search}
           onChange={setSearch}
           placeholder={t("searchPlaceholder")}
         />
-        <Label.Sm>{t("count", { count: filteredFriends.length })}</Label.Sm>
+
+        <Label.Xs className="text-base-800">
+          {t("count", { count: filteredFriends.length })}
+        </Label.Xs>
+
         <div className="flex-1 overflow-y-auto">
           {filteredFriends.map((friend) => (
             <FriendListItem
@@ -92,7 +112,7 @@ export default function FriendsPage() {
               }
             />
           ))}
-        </div>
+        </div> */}
       </div>
     </div>
   );

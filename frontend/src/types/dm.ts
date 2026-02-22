@@ -7,7 +7,6 @@ export type DirectMessage = {
   recipientUsername: string;
   recipientAvatarUrl: string;
   recipientStatus: UserStatus;
-  lastMessagePreview?: string;
   lastMessageAt?: Date;
   unreadCount?: number;
 };

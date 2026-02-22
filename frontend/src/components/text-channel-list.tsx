@@ -9,24 +9,12 @@ type TextChannelItemProps = {
 
 const TextChannelItem = ({ channel }: TextChannelItemProps) => (
   <Link
-    href={`/channels/server/${channel.id}`}
-    className="flex items-center gap-2"
+    href={`/channels/${channel.serverId}/${channel.id}`}
+    className="hover:bg-base-200 text-base-600 hover:text-base-900 flex items-center gap-2 p-1 duration-75 hover:duration-0"
   >
     <IconHash size={16} />
     <Label.Md>{channel.name}</Label.Md>
   </Link>
 );
 
-type TextChannelsListProps = {
-  channels: TextChannel[];
-};
-
-const TextChannelsList = ({ channels }: TextChannelsListProps) => (
-  <>
-    {channels.map((channel) => (
-      <TextChannelItem key={channel.id} channel={channel} />
-    ))}
-  </>
-);
-
-export { TextChannelsList };
+export { TextChannelItem };

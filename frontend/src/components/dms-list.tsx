@@ -4,12 +4,10 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Label } from "@/components/ui/typography";
 import { getStatusBadgeStyle } from "@/lib/styling";
-import { getusernameInitials } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
 import { DirectMessage } from "@/types/dm";
-import { useTranslations } from "next-intl";
 import Link from "next/link";
 
 type DmListItemProps = {
@@ -18,26 +16,28 @@ type DmListItemProps = {
 
 const DmListItem = ({ dm }: DmListItemProps) => {
   return (
-    <Link href={`/channels/me/${dm.id}`} className="flex items-center gap-2">
+    <Link
+      href={`/channels/me/${dm.id}`}
+      className="hover:bg-base-200 text-base-600 hover:text-base-900 flex items-center gap-2 px-1 py-1 duration-75 hover:duration-0"
+    >
       <Avatar size="sm">
         <AvatarImage
           src={dm.recipientAvatarUrl}
           alt={dm.recipientDisplayName}
         />
-        <AvatarFallback>
-          {getusernameInitials(dm.recipientDisplayName)}
-        </AvatarFallback>
+        <AvatarFallback>{getInitials(dm.recipientDisplayName)}</AvatarFallback>
         <AvatarBadge className={getStatusBadgeStyle(dm.recipientStatus)} />
       </Avatar>
 
-      <div className="flex flex-col">
-        <div className="flex items-center justify-between gap-2">
+      <div className="flex w-full flex-col">
+        <div className="flex w-full items-center justify-between gap-2">
           <Label.Sm className="truncate">{dm.recipientDisplayName}</Label.Sm>
           {dm.unreadCount && dm.unreadCount > 0 && (
-            <Badge>{dm.unreadCount}</Badge>
+            <Label.Xs className="bg-base-300 px-1 py-px font-medium">
+              {dm.unreadCount}
+            </Label.Xs>
           )}
         </div>
-        {dm.lastMessagePreview && <Label.Xs>{dm.lastMessagePreview}</Label.Xs>}
       </div>
     </Link>
   );
@@ -47,18 +47,12 @@ type DmsListProps = {
   dms: DirectMessage[];
 };
 
-const DmsList = ({ dms }: DmsListProps) => {
-  const t = useTranslations("me");
-
-  return (
-    <div className="flex flex-col gap-1">
-      <Label.Xs>{t("directMessages")}</Label.Xs>
-
-      {dms.map((dm) => (
-        <DmListItem key={dm.id} dm={dm} />
-      ))}
-    </div>
-  );
-};
+const DmsList = ({ dms }: DmsListProps) => (
+  <div className="flex flex-col">
+    {dms.map((dm) => (
+      <DmListItem key={dm.id} dm={dm} />
+    ))}
+  </div>
+);
 
 export { DmsList };

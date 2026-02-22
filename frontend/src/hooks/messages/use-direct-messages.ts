@@ -38,7 +38,10 @@ export function useDirectMessages(recipientId: string): UseMessagesHookReturn {
   }, [socket, recipientId, queryClient, queryKey]);
 
   const sendMessage = (content: string) => {
-    socket.send("message:send", { recipientId, content });
+    socket.send("message:send", {
+      recipientId,
+      content,
+    });
   };
 
   return {

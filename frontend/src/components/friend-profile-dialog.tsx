@@ -11,7 +11,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Body, Label } from "@/components/ui/typography";
 import { getStatusBadgeStyle } from "@/lib/styling";
-import { getusernameInitials } from "@/lib/utils";
+import { getInitials } from "@/lib/utils";
 
 type FriendProfileDialogProps = {
   friend: FriendProfile;
@@ -33,7 +33,7 @@ export const FriendProfileDialog = (props: FriendProfileDialogProps) => {
                 alt={props.friend.displayName}
               />
               <AvatarFallback>
-                {getusernameInitials(props.friend.displayName)}
+                {getInitials(props.friend.displayName)}
               </AvatarFallback>
               <AvatarBadge
                 className={getStatusBadgeStyle(props.friend.status)}

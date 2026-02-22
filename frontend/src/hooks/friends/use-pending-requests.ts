@@ -5,7 +5,7 @@ import { queryKeys } from "@/services/query-keys";
 import { FriendRequest } from "@/types/friend";
 import { useQuery, UseQueryResult } from "@tanstack/react-query";
 
-function usePendingRequests(): UseQueryResult<FriendRequest[]> {
+function useFriendRequests(): UseQueryResult<FriendRequest[]> {
   const query = useQuery({
     queryKey: queryKeys.friends.pending(),
     queryFn: () => friendQueries.pendingRequests(),
@@ -14,4 +14,4 @@ function usePendingRequests(): UseQueryResult<FriendRequest[]> {
   return query;
 }
 
-export default usePendingRequests;
+export default useFriendRequests;

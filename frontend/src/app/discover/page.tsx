@@ -2,7 +2,6 @@
 
 import { SearchInput } from "@/components/friend-list";
 import { ServerCard } from "@/components/server-card";
-import { Label } from "@/components/ui/typography";
 import useDiscoverServers from "@/hooks/servers/use-discover-servers";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
@@ -21,9 +20,8 @@ export default function DiscoverPage() {
   }, [servers, search]);
 
   return (
-    <div className="w-full overflow-y-auto">
-      <div className="flex flex-row items-center justify-between gap-1">
-        <Label.Sm>{t("title")}</Label.Sm>
+    <div className="flex w-full flex-col gap-4 overflow-y-auto">
+      <div className="flex w-full flex-row items-center justify-between">
         <SearchInput
           value={search}
           onChange={setSearch}
@@ -31,7 +29,7 @@ export default function DiscoverPage() {
         />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="m-1 grid grid-cols-4 gap-1">
         {filteredServers.map((server) => (
           <ServerCard key={server.id} server={server} />
         ))}

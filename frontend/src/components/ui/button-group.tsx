@@ -15,7 +15,7 @@ const buttonGroupVariants = cva(
           "[&>[data-slot]:not(:has(~[data-slot]))]:rounded-b-md! flex-col [&>*:not(:first-child)]:rounded-t-none [&>*:not(:first-child)]:border-t-0 [&>*:not(:last-child)]:rounded-b-none",
       },
       hoverAll: {
-        true: "hover:[&>[data-slot=button]]:bg-muted/50 hover:[&>[data-slot=button]]:text-foreground [&>[data-slot=button]:hover]:bg-muted",
+        true: "hover:[&>[data-slot=button]]:bg-300/25 hover:[&>[data-slot=button]]:text-foreground [&>[data-slot=button]:hover]:bg-base-300/25 hover:bg-base-300/25",
         false: "",
       },
     },

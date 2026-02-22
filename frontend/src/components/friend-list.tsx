@@ -25,14 +25,14 @@ type TabBarProps = {
 
 export const TabBar = ({ tabs, activeTab, onTabChange }: TabBarProps) => {
   return (
-    <div>
+    <div className="flex flex-row items-center gap-1">
       {tabs.map((tab) => (
         <Button
           key={tab.id}
           onClick={() => onTabChange(tab.id)}
           aria-selected={activeTab === tab.id}
           size={"xs"}
-          variant={activeTab === tab.id ? "default" : "outline"}
+          variant={activeTab === tab.id ? "secondary" : "ghost"}
         >
           {tab.label}
         </Button>
@@ -72,7 +72,9 @@ export const SearchInput = ({
     <Input
       type="search"
       value={value}
-      onChange={(e) => onChange(e.target.value)}
+      onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+        onChange(e.target.value)
+      }
       placeholder={placeholder}
     />
   );
@@ -85,7 +87,7 @@ type FriendListItemProps = {
 
 export const FriendListItem = ({ friend, actions }: FriendListItemProps) => {
   return (
-    <div className="flex flex-row items-center justify-between gap-2">
+    <div className="hover:bg-base-200 flex flex-row items-center justify-between gap-2 p-1 duration-75 hover:duration-0">
       <AvatarStatus
         username={friend.username}
         status={friend.status}
@@ -107,9 +109,11 @@ type FriendListProps = {
 export const FriendList = ({ searchBar, children, count }: FriendListProps) => {
   const t = useTranslations("friend");
   return (
-    <div className="flex flex-1 flex-col">
-      {searchBar}
-      <Label.Sm>{t("count", { count: count ?? 0 })}</Label.Sm>
+    <div className="flex flex-1 flex-col gap-1">
+      <div className="mb-2">{searchBar}</div>
+      <Label.Xs className="text-base-800">
+        {t("count", { count: count ?? 0 })}
+      </Label.Xs>
       <div className="flex flex-col overflow-y-auto">{children}</div>
     </div>
   );

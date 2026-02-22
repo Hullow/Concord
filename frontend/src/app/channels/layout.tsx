@@ -11,26 +11,41 @@ type Props = {
   sidebar: React.ReactNode;
 };
 
+const channel = {
+  id: "1",
+  name: "Channel 1",
+  users: [],
+};
+
 export default function ChannelsLayout({ children, sidebar }: Props) {
   const { data: servers } = useServers();
-  const { data: setup } = useSetup();
+  const { data: setup, toggleMute, toggleDeafen } = useSetup();
 
   return (
-    <div className="flex h-full w-full">
+    <div className="flex h-full w-full gap-1 p-1">
       <div className="flex flex-col">
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 gap-1 overflow-hidden">
           <div className="overflow-y-auto">
             <ServerRail servers={servers ?? []} />
           </div>
-          <div className="w-60 overflow-y-auto">{sidebar}</div>
+          <div className="bg-base-100 w-60 overflow-y-auto p-1">{sidebar}</div>
         </div>
 
-        <div className="shrink-0">
-          {setup && <UserControlPanel setup={setup} />}
+        <div className="bg-base-100 outline-base-200 shrink-0 p-1 outline-4">
+          {setup && (
+            <UserControlPanel
+              setup={setup}
+              channel={channel}
+              onToggleMute={toggleMute}
+              onToggleDeafen={toggleDeafen}
+            />
+          )}
         </div>
       </div>
 
-      <div className="flex flex-1 overflow-hidden">{children}</div>
+      <div className="bg-base-100 flex flex-1 overflow-hidden p-1">
+        {children}
+      </div>
     </div>
   );
 }
