@@ -185,4 +185,8 @@ Length: 1h30, grand max 2h
 - Chika and Ilia continue their discussion on tech stack, microservices, Redis, and peerJS (webRTC)
 - Containerization: Ilia suggests separating realtime services from the rest, HTTP, business logic, something like that
 - We discussed backend, integration and steps forward
-- **Next meeting: Sunday 22 Feb 11:00**
+
+## Sun 22 Feb - coordination meeting
+- 11:00 am, lasted 1h40
+- Chika showed us his MVP for integration, using Fastify and with various services connecting via a Docker Compose network
+- Luca will check if the MVP works with his frontend work; if so we will merge coffor/auth-work into main and work from there
