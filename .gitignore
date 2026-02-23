@@ -9,6 +9,7 @@ wiki/
 **/.vscode
 **/.claude
 .env
+**/.github
 
 **/node_modules/
 
