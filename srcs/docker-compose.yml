@@ -156,28 +156,36 @@ services:
       - keycloak
     ports:
       - ${NGINX_HTTP_PORT}:80
+      - "2443:2443"
       - ${NGINX_HTTPS_PORT}:443
     expose:
       - 8080 # must remain open for scraping by nginx_exporter
     volumes:
-      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./nginx/test.conf:/etc/nginx/conf.d/default.conf
       - uploads_data:/uploads
+      - ./nginx/certs:/etc/ssl/concord:ro
 
   peerjs: #9
     <<: *defaults
     image: peerjs/peerjs-server
     container_name: peerjs
     ports:
-      - 9000:9000
+      - 9000:9000 
 
   analytics:
     <<: *defaults
     build: ./analytics
     container_name: analytics
+    restart: on-failure:15
     depends_on:
-      - postgres
-    ports:
-      - "${ANALYTICS_PORT}:${ANALYTICS_PORT}"
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:${ANALYTICS_PORT}/api/analytics/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
     environment:
       - PORT=${ANALYTICS_PORT}
       - PGHOST=${ANALYTICS_DB_HOST}
