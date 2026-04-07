@@ -43,7 +43,7 @@ function csvEscape(v: unknown) {
 
 export async function exportRoutes(app: FastifyInstance) {
   // CSV EXPORT
-  app.get("/api/analytics/export/csv", async (req, reply) => {
+  const csvHandler = async (req: any, reply: any) => {
     const q = req.query as any;
 
     const to = parseDate(q.to, new Date());
@@ -131,10 +131,12 @@ export async function exportRoutes(app: FastifyInstance) {
         `attachment; filename="analytics-report.csv"`,
       )
       .send(csv);
-  });
+  };
+  app.get("/export/csv", csvHandler);
+  app.get("/api/analytics/export/csv", csvHandler);
 
   // PDF EXPORT
-  app.get("/api/analytics/export/pdf", async (req, reply) => {
+  const pdfHandler = async (req: any, reply: any) => {
     const q = req.query as any;
 
     const to = parseEndDate(q.to, new Date());
@@ -303,10 +305,12 @@ export async function exportRoutes(app: FastifyInstance) {
         `attachment; filename="analytics-report.pdf"`,
       )
       .send(pdfBuffer);
-  });
+  };
+  app.get("/export/pdf", pdfHandler);
+  app.get("/api/analytics/export/pdf", pdfHandler);
 
   // JSON EXPORT
-  app.get("/api/analytics/export/json", async (req, reply) => {
+  const jsonHandler = async (req: any, reply: any) => {
     const { from, to, serverId, channelId, userId, limit } = req.query as any;
 
     const filters = {
@@ -339,5 +343,7 @@ export async function exportRoutes(app: FastifyInstance) {
     );
 
     return payload;
-  });
+  };
+  app.get("/export/json", jsonHandler);
+  app.get("/api/analytics/export/json", jsonHandler);
 }

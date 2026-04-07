@@ -116,9 +116,9 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     return getSummaryFromDb(getBaseFilters(query, from, to));
   });
 
-  app.get("/servers", async () => {
-    return getServersFromDb();
-  });
+  const serversHandler = async () => getServersFromDb();
+  app.get("/servers", serversHandler);
+  app.get("/filters/servers", serversHandler);
 
   app.get("/timeseries", async (req) => {
     const query = req.query as AnalyticsQuery;

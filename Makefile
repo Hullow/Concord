@@ -4,6 +4,15 @@ NAME := concord
 ENV = set -a && . srcs/.env && set +a
 DOCKER_COMPOSE := $(ENV) && docker compose -f srcs/docker-compose.yml
 SERVICE ?= # Usage: "make logs SERVICE=nginx"
+SERVICE_NAME := $(strip $(SERVICE))
+
+ifeq ($(SERVICE_NAME),)
+	UP_FLAGS := --watch
+	REBUILD_FLAGS := --watch --build
+else
+	UP_FLAGS := -d
+	REBUILD_FLAGS := -d --build
+endif
 
 .PHONY: all start stop clean fclean re build create up down recreate restart rebuild logs ps check prune
 
@@ -22,7 +31,7 @@ create:
 	$(DOCKER_COMPOSE) create --build $(SERVICE)
 
 up:
-	$(DOCKER_COMPOSE) up --watch $(SERVICE)
+	$(DOCKER_COMPOSE) up $(UP_FLAGS) $(SERVICE)
 
 down:
 	$(DOCKER_COMPOSE) down $(SERVICE)
@@ -34,7 +43,7 @@ recreate:
 	$(DOCKER_COMPOSE) up -d --force-recreate $(SERVICE)
 
 rebuild:
-	$(DOCKER_COMPOSE) up --watch --build $(SERVICE)
+	$(DOCKER_COMPOSE) up $(REBUILD_FLAGS) $(SERVICE)
 
 logs:
 	$(DOCKER_COMPOSE) logs -f $(SERVICE)
