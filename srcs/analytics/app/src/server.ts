@@ -1,4 +1,4 @@
-import Fastify from "fastify";
+import Fastify, { type FastifyInstance } from "fastify";
 import cors from "@fastify/cors";
 import swagger from "@fastify/swagger";
 import swaggerUI from "@fastify/swagger-ui";
@@ -12,6 +12,35 @@ import { analyticsRoutes } from "./routes/analytics.routes";
 import { exportRoutes } from "./routes/export.routes";
 import { ensureRealtimeDbObjects } from "./db/realtime-notify";
 import { startRealtime } from "./services/realtime.service";
+
+const REALTIME_INIT_RETRY_MS = Number(
+  process.env.REALTIME_INIT_RETRY_MS ?? 2000,
+);
+
+const sleep = (ms: number): Promise<void> =>
+  new Promise((resolve) => setTimeout(resolve, ms));
+
+async function initializeRealtimeWithRetry(
+  io: IOServer,
+  app: FastifyInstance,
+): Promise<void> {
+  for (;;) {
+    try {
+      await ensureRealtimeDbObjects();
+      app.log.info("analytics realtime DB objects ensured");
+
+      await startRealtime(io, app.log);
+      app.log.info("analytics realtime listener started");
+      return;
+    } catch (error) {
+      app.log.error(
+        { err: error, retryMs: REALTIME_INIT_RETRY_MS },
+        "analytics realtime init failed, retrying",
+      );
+      await sleep(REALTIME_INIT_RETRY_MS);
+    }
+  }
+}
 
 async function main() {
   const app = Fastify({
@@ -46,9 +75,9 @@ async function main() {
     cors: socketCorsOptions,
   });
 
-  await startRealtime(io, app.log);
-
   await app.listen({ port: env.PORT, host: env.HOST });
+
+  void initializeRealtimeWithRetry(io, app);
 }
 
 main().catch((e) => {

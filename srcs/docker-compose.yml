@@ -175,7 +175,8 @@ services:
     build: ./analytics
     container_name: analytics
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
     ports:
       - "${ANALYTICS_PORT}:${ANALYTICS_PORT}"
     environment:
@@ -204,6 +205,7 @@ services:
       - VITE_ANALYTICS_BASE_URL=/api/analytics
       - VITE_ANALYTICS_WS_URL=
       - VITE_ANALYTICS_WS_PATH=/analytics-socket.io
+      - VITE_HMR_CLIENT_PORT=1443
 
   prometheus:
     <<: *defaults
