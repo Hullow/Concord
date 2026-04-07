@@ -14,6 +14,9 @@ const parseOrigins = (value: string | undefined): string[] => {
       "http://localhost:3000",
       "http://localhost",
       "http://localhost:80",
+      "https://localhost:1443",
+      "https://127.0.0.1:1443",
+      "https://analytics.localhost:2443",
     ];
   }
 

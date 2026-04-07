@@ -1,10 +1,10 @@
-const DEFAULT_ANALYTICS_BASE_URL = "http://localhost:3010/api/analytics";
+const DEFAULT_ANALYTICS_BASE_URL = "/api/analytics";
 const DEFAULT_EXPORT_BASENAME = "analytics";
 const DEFAULT_TOP_LIMIT = 5;
 const EMPTY_ERROR_TEXT = "";
 
 const BASE_URL =
-  import.meta.env.VITE_ANALYTICS_BASE_URL ?? DEFAULT_ANALYTICS_BASE_URL;
+  import.meta.env.VITE_ANALYTICS_BASE_URL || DEFAULT_ANALYTICS_BASE_URL;
 
 type NullableFilterId = string | null;
 

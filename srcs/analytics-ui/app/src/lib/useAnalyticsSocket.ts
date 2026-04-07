@@ -1,10 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { io, type Socket } from "socket.io-client";
 
-const WS_URL = import.meta.env.VITE_ANALYTICS_WS_URL;
+const DEFAULT_WS_PATH = "/analytics-socket.io";
+
+const WS_URL =
+  import.meta.env.VITE_ANALYTICS_WS_URL ||
+  (typeof window !== "undefined" ? window.location.origin : "");
+
+const WS_PATH =
+  import.meta.env.VITE_ANALYTICS_WS_PATH || DEFAULT_WS_PATH;
 
 if (!WS_URL) {
-  console.warn("⚠️ VITE_ANALYTICS_WS_URL is not defined in .env");
+  console.warn("⚠️ Analytics socket URL could not be resolved");
 }
 
 export function useAnalyticsSocket(onUpdate: () => void) {
@@ -16,7 +23,7 @@ export function useAnalyticsSocket(onUpdate: () => void) {
     if (!WS_URL) return;
 
     const socket = io(WS_URL, {
-      path: "/socket.io",
+      path: WS_PATH,
       transports: ["websocket", "polling"],
       reconnection: true,
       reconnectionAttempts: 5,

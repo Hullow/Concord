@@ -201,8 +201,9 @@ services:
       - ./analytics-ui/app:/app
       - /app/node_modules
     environment:
-      - VITE_ANALYTICS_BASE_URL=${VITE_ANALYTICS_BASE_URL}
-      - VITE_ANALYTICS_WS_URL=${VITE_ANALYTICS_WS_URL}
+      - VITE_ANALYTICS_BASE_URL=/api/analytics
+      - VITE_ANALYTICS_WS_URL=
+      - VITE_ANALYTICS_WS_PATH=/analytics-socket.io
 
   prometheus:
     <<: *defaults
