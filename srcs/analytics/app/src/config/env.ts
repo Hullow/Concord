@@ -8,13 +8,18 @@ const parsePort = (value: string | undefined, fallback: number): number => {
 };
 
 const parseOrigins = (value: string | undefined): string[] => {
-  if (!value) {
-    return [
-      "http://localhost:3011",
-      "http://localhost:3000",
-      "http://localhost",
-      "http://localhost:80",
-    ];
+  const defaults = [
+    "https://localhost",
+    "https://localhost:1443",
+    "https://localhost:1444",
+    "https://analytics.localhost:2443",
+    "http://analytics.localhost:2443",
+    "http://localhost:3011",
+    "http://localhost:3000",
+  ];
+
+  if (!value || typeof value !== "string") {
+    return defaults;
   }
 
   return value

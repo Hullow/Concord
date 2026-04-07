@@ -1,24 +1,13 @@
 import type { FastifyCorsOptions } from "@fastify/cors";
-import { env } from "./env";
-
-const allowedOrigins = new Set(env.ALLOWED_ORIGINS);
-
-export const isOriginAllowed = (origin?: string): boolean => {
-  if (!origin) return true;
-  return allowedOrigins.has(origin);
-};
 
 export const fastifyCorsOptions: FastifyCorsOptions = {
-  origin: (origin, cb) => {
-    if (isOriginAllowed(origin)) {
-      return cb(null, true);
-    }
-    return cb(new Error(`CORS blocked for origin: ${origin}`), false);
-  },
-  methods: ["GET", "OPTIONS"],
+  origin: true,                    // ← Accepte toutes les origines (pour le dev)
+  methods: ["GET", "POST", "OPTIONS"],
+  credentials: true,
+  allowedHeaders: ["Content-Type", "Authorization"],
 };
 
 export const socketCorsOptions = {
-  origin: Array.from(allowedOrigins),
+  origin: true,                    // ← Accepte toutes les origines pour le WS en dev
   credentials: true,
 };

@@ -21,9 +21,9 @@ async function main() {
   await app.register(swagger);
   await app.register(swaggerUI, { routePrefix: "/api/docs" });
 
-  await app.register(healthRoutes, { prefix: '/api/analytics' });
-  await app.register(analyticsRoutes, { prefix: '/api/analytics' });
-  await app.register(exportRoutes, { prefix: '/api/analytics' });
+  await app.register(healthRoutes);
+  await app.register(analyticsRoutes);
+  await app.register(exportRoutes);
 
   app.setErrorHandler((err, req, reply) => {
     req.log.error(err);
@@ -36,15 +36,12 @@ async function main() {
   });
 
   await connectPrismaWithRetry();
-
   await app.ready();
-
   await ensureRealtimeDbObjects();
 
   const io = new IOServer(app.server, { cors: socketCorsOptions });
-
   startRealtime(io, app.log).catch((err) => {
-    app.log.warn("Realtime service encountered an error (will retry internally):", err);
+    app.log.warn("Realtime service encountered an error:", err);
   });
 
   await app.listen({ port: env.PORT, host: env.HOST });

@@ -108,7 +108,7 @@ function getDefaultRangeStart(to: Date): Date {
 }
 
 export const analyticsRoutes: FastifyPluginAsync = async (app) => {
-  app.get("/api/analytics/summary", async (req) => {
+  app.get("/summary", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseDate(query.to, getDefaultRangeEnd());
     const from = parseDate(query.from, getDefaultRangeStart(to));
@@ -116,11 +116,11 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     return getSummaryFromDb(getBaseFilters(query, from, to));
   });
 
-  app.get("/api/analytics/filters/servers", async () => {
+  app.get("/servers", async () => {
     return getServersFromDb();
   });
 
-  app.get("/api/analytics/timeseries", async (req) => {
+  app.get("/timeseries", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseDate(query.to, getDefaultRangeEnd());
     const from = parseDate(query.from, getDefaultRangeStart(to));
@@ -128,7 +128,7 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     return getTimeseriesFromDb(getBaseFilters(query, from, to));
   });
 
-  app.get("/api/analytics/top/channels", async (req) => {
+  app.get("/top/channels", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseDate(query.to, getDefaultRangeEnd());
     const from = parseDate(query.from, getDefaultRangeStart(to));
@@ -139,7 +139,7 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     });
   });
 
-  app.get("/api/analytics/top/users", async (req) => {
+  app.get("/top/users", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseEndDate(query.to, getDefaultRangeEnd());
     const from = parseStartDate(query.from, getDefaultRangeStart(to));
@@ -150,7 +150,7 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     });
   });
 
-  app.get("/api/analytics/active-users/timeseries", async (req) => {
+  app.get("/active-users/timeseries", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseEndDate(query.to, getDefaultRangeEnd());
     const from = parseStartDate(query.from, getDefaultRangeStart(to));
@@ -158,7 +158,7 @@ export const analyticsRoutes: FastifyPluginAsync = async (app) => {
     return getActiveUsersTimeseriesFromDb(getBaseFilters(query, from, to));
   });
 
-  app.get("/api/analytics/channel-share", async (req) => {
+  app.get("/channel-share", async (req) => {
     const query = req.query as AnalyticsQuery;
     const to = parseEndDate(query.to, getDefaultRangeEnd());
     const from = parseStartDate(query.from, getDefaultRangeStart(to));

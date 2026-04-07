@@ -10,21 +10,27 @@ export function useAnalyticsSocket(onUpdate: () => void) {
 
   useEffect(() => {
     const socket = io(WS_URL, {
-      path: "/analytics-socket.io",
+      path: "/socket.io",
       transports: ["websocket", "polling"],
+      reconnection: true,
+      reconnectionAttempts: 10,
+      reconnectionDelay: 1000,
     });
 
     socketRef.current = socket;
 
     socket.on("connect", () => {
+      console.log("Analytics WebSocket connected");
       setConnected(true);
     });
 
     socket.on("disconnect", () => {
+      console.log("Analytics WebSocket disconnected");
       setConnected(false);
     });
 
     socket.on("analytics:update", () => {
+      console.log("Analytics update received");
       setLastUpdateAt(new Date().toISOString());
       onUpdate();
     });
